@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Synclave</title>
+    <meta name="description" content="Synclave Privacy Policy. All data stays on your local network.">
+    <link rel="canonical" href="https://synclave.app/privacy-policy.html">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --blue-start: #007AFF;
+            --blue-end: #5856D6;
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --border-color: rgba(0, 0, 0, 0.06);
+            --nav-height: 52px;
+            --max-width: 800px;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: var(--blue-start); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            height: var(--nav-height); z-index: 1000;
+            background: rgba(255,255,255,0.72);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .nav-inner {
+            max-width: var(--max-width); margin: 0 auto; padding: 0 24px;
+            height: 100%; display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-logo { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+        .nav-logo span {
+            background: linear-gradient(135deg, var(--blue-start), var(--blue-end));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .nav-back { font-size: 14px; color: var(--text-secondary); }
+        .content {
+            max-width: var(--max-width); margin: 0 auto;
+            padding: calc(var(--nav-height) + 48px) 24px 80px;
+        }
+        h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+        .subtitle { color: var(--text-secondary); font-size: 15px; margin-bottom: 40px; }
+        h2 { font-size: 22px; font-weight: 600; margin: 36px 0 12px; letter-spacing: -0.3px; }
+        h3 { font-size: 17px; font-weight: 600; margin: 24px 0 8px; }
+        p, li { font-size: 15px; color: #424245; margin-bottom: 12px; }
+        ul { padding-left: 24px; }
+        li { margin-bottom: 6px; }
+        strong { color: var(--text-primary); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14px; }
+        th, td { padding: 10px 12px; text-align: left; border: 1px solid #e5e5e7; }
+        th { background: var(--bg-secondary); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.3px; }
+        td { color: #424245; }
+        hr { border: none; border-top: 1px solid var(--border-color); margin: 40px 0; }
+        .footer { text-align: center; color: var(--text-secondary); font-size: 13px; padding: 24px; }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo"><span>Synclave</span></a>
+            <a href="/" class="nav-back">&larr; Back to Home</a>
+        </div>
+    </nav>
+
+    <div class="content">
+        <h1>Privacy Policy</h1>
+        <p class="subtitle">Effective Date: March 20, 2026 &middot; Last Updated: March 20, 2026</p>
+
+        <h2>1. Introduction</h2>
+        <p>Synclave ("we", "us", "our", "the App") is committed to protecting your privacy. This Privacy Policy explains what data the App accesses, how it is used, and your rights regarding your information.</p>
+        <p>Synclave is a local-network synchronization application that pairs your Android phone with your Mac. <strong>All data synchronization occurs exclusively over your local network (LAN). We do not operate any cloud services, do not collect user data, and do not track your usage.</strong></p>
+        <p>This policy applies to both the macOS and Android applications of Synclave.</p>
+
+        <h2>2. Data Controller</h2>
+        <p>For the purposes of the EU General Data Protection Regulation (GDPR) and applicable data protection laws, the data controller is:</p>
+        <p><strong>Synclave</strong><br>Contact: <a href="mailto:synclaveapp@gmail.com">synclaveapp@gmail.com</a></p>
+
+        <h2>3. Data We Access</h2>
+        <h3>On Android Device</h3>
+        <table>
+            <tr><th>Data Type</th><th>Purpose</th><th>Stored?</th><th>Transmitted Externally?</th></tr>
+            <tr><td>SMS Messages</td><td>Sync to Mac for viewing/replying</td><td>Locally on Mac only</td><td>No</td></tr>
+            <tr><td>Call Logs</td><td>Display call history on Mac</td><td>Locally on Mac only</td><td>No</td></tr>
+            <tr><td>Contacts</td><td>Display caller names</td><td>Locally on Mac only</td><td>No</td></tr>
+            <tr><td>Photos/Media</td><td>Sync to Mac Photos library</td><td>Locally on Mac only</td><td>No</td></tr>
+            <tr><td>Clipboard</td><td>Sync clipboard between devices</td><td>Locally, in memory</td><td>No</td></tr>
+            <tr><td>Notifications</td><td>Mirror to Mac</td><td>Not stored</td><td>No</td></tr>
+            <tr><td>Bluetooth</td><td>Device proximity detection</td><td>Not stored</td><td>No</td></tr>
+            <tr><td>Network/WiFi</td><td>Device discovery</td><td>Not stored</td><td>No</td></tr>
+        </table>
+
+        <h3>On macOS Device</h3>
+        <table>
+            <tr><th>Data Type</th><th>Purpose</th><th>Stored?</th><th>Transmitted Externally?</th></tr>
+            <tr><td>Photos Library</td><td>Add synced photos</td><td>In Photos app</td><td>No</td></tr>
+            <tr><td>Bluetooth</td><td>Phone proximity detection</td><td>Not stored</td><td>No</td></tr>
+            <tr><td>Network</td><td>Device discovery</td><td>Not stored</td><td>No</td></tr>
+            <tr><td>Clipboard</td><td>Sync clipboard</td><td>In memory only</td><td>No</td></tr>
+        </table>
+
+        <h2>4. How Your Data Is Used</h2>
+        <p>Your data is used <strong>exclusively</strong> to:</p>
+        <ul>
+            <li>Synchronize content between your paired Android and Mac devices</li>
+            <li>Display phone notifications, messages, and calls on your Mac</li>
+            <li>Enable clipboard sharing between devices</li>
+            <li>Detect phone proximity via Bluetooth</li>
+        </ul>
+        <p>We do <strong>not</strong> use your data for advertising, analytics, sale to third parties, or any purpose other than local device synchronization.</p>
+
+        <h2>5. Data Transmission</h2>
+        <p><strong>All data transmission occurs directly between your devices over your local network (WiFi/LAN).</strong></p>
+        <ul>
+            <li>Data is encrypted using TLS/SSL</li>
+            <li>Messages are authenticated using HMAC</li>
+            <li>Pairing uses QR code exchange for secure device authentication</li>
+            <li>No data is sent to external servers or third parties</li>
+        </ul>
+        <p><strong>Your data never leaves your local network</strong>, with the sole exception of license validation described in Section 6.</p>
+
+        <h2>6. License Validation</h2>
+        <p>Synclave requires a one-time internet connection to validate your license key during initial activation. During this process:</p>
+        <ul>
+            <li>Your <strong>license key</strong> and a <strong>machine identifier</strong> (a non-personal hardware hash) are transmitted to our licensing provider (Lemon Squeezy) for validation</li>
+            <li><strong>No personal data</strong> is sent during this process</li>
+            <li>This connection occurs <strong>only once</strong> during activation</li>
+            <li>After activation, Synclave operates entirely offline over your local network</li>
+        </ul>
+
+        <h2>7. Data Storage</h2>
+        <p>All data is stored <strong>locally only</strong>:</p>
+        <ul>
+            <li><strong>Android:</strong> SMS/call cache stored in the app's private storage</li>
+            <li><strong>macOS:</strong> Messages database stored in sandboxed container</li>
+            <li><strong>Photos:</strong> Stored in macOS Photos library</li>
+        </ul>
+        <p>We do <strong>not</strong> use any cloud services.</p>
+
+        <h2>8. Data Retention</h2>
+        <ul>
+            <li><strong>Messages/Calls:</strong> Stored locally until you clear them or uninstall</li>
+            <li><strong>Photos:</strong> Managed by the macOS Photos app</li>
+            <li><strong>Clipboard:</strong> Held in memory only, not persisted to disk</li>
+            <li><strong>License key:</strong> Stored locally on your device</li>
+        </ul>
+        <p>You can delete all locally stored data at any time by uninstalling the App.</p>
+
+        <h2>9. Third-Party Services</h2>
+        <p>The App does <strong>not</strong> integrate with analytics services, advertising networks, crash reporting, social media platforms, or cloud storage providers. The only third-party interaction is the one-time license validation with Lemon Squeezy.</p>
+
+        <h2>10. Your Rights (GDPR)</h2>
+        <p>Under the GDPR and applicable laws, you have the right to access, rectify, erase, restrict processing, port, and object to processing of your data. Since all data is stored locally on your devices, these rights are fulfilled by design.</p>
+        <p>Contact us at <a href="mailto:synclaveapp@gmail.com">synclaveapp@gmail.com</a> with any questions.</p>
+
+        <h2>11. Legal Basis for Processing</h2>
+        <ul>
+            <li><strong>Consent (Article 6(1)(a)):</strong> You grant explicit consent through Android runtime permissions</li>
+            <li><strong>Contractual Necessity (Article 6(1)(b)):</strong> Processing is necessary to provide the synchronization service</li>
+        </ul>
+
+        <h2>12. International Data Transfers</h2>
+        <p>Synclave does <strong>not</strong> transfer your personal data internationally. All synchronization data remains on your local network.</p>
+
+        <h2>13. Data Security</h2>
+        <ul>
+            <li>TLS/SSL encryption in transit</li>
+            <li>HMAC message authentication</li>
+            <li>QR code-based secure pairing</li>
+            <li>Sandboxed storage on macOS</li>
+            <li>Private app storage on Android</li>
+        </ul>
+
+        <h2>14. Children's Privacy</h2>
+        <p>Synclave is not directed at children under 16. We do not knowingly collect data from children.</p>
+
+        <h2>15. Changes to This Policy</h2>
+        <p>We may update this Privacy Policy from time to time. Changes will be reflected in a new "Last Updated" date. Continued use of the App constitutes acceptance of the updated policy.</p>
+
+        <h2>16. Contact</h2>
+        <p>For privacy-related questions: <a href="mailto:synclaveapp@gmail.com">synclaveapp@gmail.com</a></p>
+
+        <hr>
+        <p class="footer">Copyright &copy; 2026 Synclave. All Rights Reserved.</p>
+    </div>
+</body>
+</html>
