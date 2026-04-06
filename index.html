@@ -241,6 +241,152 @@
         }
 
         /* ============================================
+           LANGUAGE PICKER
+           ============================================ */
+        .lang-picker {
+            position: relative;
+            list-style: none;
+        }
+
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all var(--transition-base);
+        }
+
+        .lang-btn:hover {
+            color: var(--text-primary);
+            border-color: rgba(0, 0, 0, 0.15);
+        }
+
+        .lang-btn svg {
+            flex-shrink: 0;
+        }
+
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            min-width: 140px;
+            overflow: hidden;
+            z-index: 1002;
+        }
+
+        .lang-dropdown.open {
+            display: block;
+        }
+
+        .lang-dropdown a {
+            display: block;
+            padding: 9px 16px;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-primary);
+            transition: background var(--transition-base);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .lang-dropdown a:last-child {
+            border-bottom: none;
+        }
+
+        .lang-dropdown a:hover {
+            background: var(--bg-secondary);
+        }
+
+        .lang-dropdown a.active {
+            color: #007AFF;
+            font-weight: 500;
+        }
+
+        /* Mobile language picker */
+        .mobile-lang-picker {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .mobile-lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all var(--transition-base);
+        }
+
+        .mobile-lang-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .mobile-lang-dropdown {
+            display: none;
+            position: absolute;
+            bottom: calc(100% + 4px);
+            left: 0;
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            min-width: 140px;
+            overflow: hidden;
+            z-index: 1003;
+        }
+
+        .mobile-lang-dropdown.open {
+            display: block;
+        }
+
+        .mobile-lang-dropdown a {
+            display: block;
+            padding: 10px 16px;
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--text-primary) !important;
+            border-bottom: 1px solid var(--border-color) !important;
+        }
+
+        .mobile-lang-dropdown a:last-child {
+            border-bottom: none !important;
+        }
+
+        .mobile-lang-dropdown a:hover {
+            background: var(--bg-secondary);
+        }
+
+        .mobile-lang-dropdown a.active {
+            color: #007AFF !important;
+            font-weight: 500;
+        }
+
+        /* ============================================
            HERO
            ============================================ */
         .hero {
@@ -854,10 +1000,24 @@
         <div class="nav-inner">
             <a href="#" class="nav-logo">Synclave</a>
             <ul class="nav-links">
-                <li><a href="#features">Features</a></li>
-                <li><a href="#download">Download</a></li>
-                <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#buy-now-btn" class="nav-cta">Buy Now</a></li>
+                <li><a href="#features" data-i18n="nav.features">Features</a></li>
+                <li><a href="#download" data-i18n="nav.download">Download</a></li>
+                <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
+                <li class="lang-picker">
+                    <button class="lang-btn" id="lang-toggle">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <span id="current-lang">EN</span>
+                    </button>
+                    <div class="lang-dropdown" id="lang-dropdown">
+                        <a href="#" data-lang="en">English</a>
+                        <a href="#" data-lang="pl">Polski</a>
+                        <a href="#" data-lang="es">Espa&ntilde;ol</a>
+                        <a href="#" data-lang="it">Italiano</a>
+                        <a href="#" data-lang="zh">&#x4E2D;&#x6587;</a>
+                        <a href="#" data-lang="hi">&#x0939;&#x093F;&#x0928;&#x094D;&#x0926;&#x0940;</a>
+                    </div>
+                </li>
+                <li><a href="#buy-now-btn" class="nav-cta" data-i18n="nav.buy">Buy Now</a></li>
             </ul>
             <button class="nav-hamburger" id="hamburger" aria-label="Menu">
                 <span></span>
@@ -866,10 +1026,24 @@
             </button>
         </div>
         <div class="nav-mobile" id="mobile-menu">
-            <a href="#features">Features</a>
-            <a href="#download">Download</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#buy-now-btn">Buy Now</a>
+            <a href="#features" data-i18n="nav.features">Features</a>
+            <a href="#download" data-i18n="nav.download">Download</a>
+            <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+            <div class="mobile-lang-picker">
+                <button class="mobile-lang-btn" id="mobile-lang-toggle">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span id="mobile-current-lang">EN</span>
+                </button>
+                <div class="mobile-lang-dropdown" id="mobile-lang-dropdown">
+                    <a href="#" data-lang="en">English</a>
+                    <a href="#" data-lang="pl">Polski</a>
+                    <a href="#" data-lang="es">Espa&ntilde;ol</a>
+                    <a href="#" data-lang="it">Italiano</a>
+                    <a href="#" data-lang="zh">&#x4E2D;&#x6587;</a>
+                    <a href="#" data-lang="hi">&#x0939;&#x093F;&#x0928;&#x094D;&#x0926;&#x0940;</a>
+                </div>
+            </div>
+            <a href="#buy-now-btn" data-i18n="nav.buy">Buy Now</a>
         </div>
     </nav>
 
@@ -879,24 +1053,24 @@
     <section class="hero">
         <div class="container">
             <h1 class="hero-headline fade-in">
-                Your Android. Your Mac.<br>
-                <span class="gradient-text">One Ecosystem.</span>
+                <span data-i18n="hero.title1">Your Android. Your Mac.</span><br>
+                <span class="gradient-text" data-i18n="hero.title2">One Ecosystem.</span>
             </h1>
-            <p class="hero-subtitle fade-in fade-in-delay-1">
+            <p class="hero-subtitle fade-in fade-in-delay-1" data-i18n="hero.subtitle">
                 Synclave seamlessly connects your Android phone with your Mac. Notifications, clipboard, files, calls, messages&nbsp;&mdash; everything in sync.
             </p>
             <div class="hero-ctas fade-in fade-in-delay-2">
                 <a href="#download" class="btn btn-primary">
                     <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-                    Download for Mac
+                    <span data-i18n="hero.download_mac">Download for Mac</span>
                 </a>
                 <a href="#download" class="btn btn-secondary">
                     <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-                    Download for Android
+                    <span data-i18n="hero.download_android">Download for Android</span>
                 </a>
             </div>
             <div class="hero-preview fade-in fade-in-delay-3">
-                <span class="hero-preview-text">App Preview</span>
+                <span class="hero-preview-text" data-i18n="hero.preview">App Preview</span>
             </div>
         </div>
     </section>
@@ -906,9 +1080,9 @@
          ============================================ -->
     <section class="section section-alt" id="features">
         <div class="container">
-            <p class="section-label fade-in">Features</p>
-            <h2 class="section-title fade-in">Everything you need.<br>Nothing you don't.</h2>
-            <p class="section-subtitle fade-in">Synclave bridges the gap between Android and macOS with features that feel native on both platforms.</p>
+            <p class="section-label fade-in" data-i18n="features.label">Features</p>
+            <h2 class="section-title fade-in" data-i18n-html="features.title">Everything you need.<br>Nothing you don't.</h2>
+            <p class="section-subtitle fade-in" data-i18n="features.subtitle">Synclave bridges the gap between Android and macOS with features that feel native on both platforms.</p>
 
             <div class="features-grid">
                 <!-- Notification Mirroring -->
@@ -916,80 +1090,80 @@
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 1 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                     </div>
-                    <h3>Notification Mirroring</h3>
-                    <p>See your Android notifications on your Mac in real-time.</p>
+                    <h3 data-i18n="feat.notif.title">Notification Mirroring</h3>
+                    <p data-i18n="feat.notif.desc">See your Android notifications on your Mac in real-time.</p>
                 </div>
                 <!-- Clipboard Sync -->
                 <div class="feature-card fade-in fade-in-delay-1">
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
                     </div>
-                    <h3>Clipboard Sync</h3>
-                    <p>Copy on one device, paste on the other. Text, images, links&nbsp;&mdash; instantly.</p>
+                    <h3 data-i18n="feat.clip.title">Clipboard Sync</h3>
+                    <p data-i18n="feat.clip.desc">Copy on one device, paste on the other. Text, images, links&nbsp;&mdash; instantly.</p>
                 </div>
                 <!-- File Transfer -->
                 <div class="feature-card fade-in fade-in-delay-2">
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-7-7z"/><polyline points="13 2 13 9 20 9"/></svg>
                     </div>
-                    <h3>File Transfer</h3>
-                    <p>Drag and drop files between devices at up to 40&nbsp;MB/s.</p>
+                    <h3 data-i18n="feat.file.title">File Transfer</h3>
+                    <p data-i18n="feat.file.desc">Drag and drop files between devices at up to 40&nbsp;MB/s.</p>
                 </div>
                 <!-- Photo Sync -->
                 <div class="feature-card fade-in fade-in-delay-3">
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                     </div>
-                    <h3>Photo Sync</h3>
-                    <p>Automatically sync your camera roll with smart deduplication.</p>
+                    <h3 data-i18n="feat.photo.title">Photo Sync</h3>
+                    <p data-i18n="feat.photo.desc">Automatically sync your camera roll with smart deduplication.</p>
                 </div>
                 <!-- SMS & Calls -->
                 <div class="feature-card fade-in">
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z"/></svg>
                     </div>
-                    <h3>SMS &amp; Calls</h3>
-                    <p>Read, reply to messages and manage calls right from your Mac.</p>
+                    <h3 data-i18n="feat.sms.title">SMS &amp; Calls</h3>
+                    <p data-i18n="feat.sms.desc">Read, reply to messages and manage calls right from your Mac.</p>
                 </div>
                 <!-- Remote Camera -->
                 <div class="feature-card fade-in fade-in-delay-1">
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
                     </div>
-                    <h3>Remote Camera</h3>
-                    <p>Use your Android camera as a webcam on your Mac in 4K.</p>
+                    <h3 data-i18n="feat.cam.title">Remote Camera</h3>
+                    <p data-i18n="feat.cam.desc">Use your Android camera as a webcam on your Mac in 4K.</p>
                 </div>
                 <!-- Proximity Lock -->
                 <div class="feature-card fade-in fade-in-delay-2">
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                     </div>
-                    <h3>Proximity Lock</h3>
-                    <p>Auto-lock your Mac when you walk away, unlock when you return.</p>
+                    <h3 data-i18n="feat.lock.title">Proximity Lock</h3>
+                    <p data-i18n="feat.lock.desc">Auto-lock your Mac when you walk away, unlock when you return.</p>
                 </div>
                 <!-- Find My Phone -->
                 <div class="feature-card fade-in fade-in-delay-3">
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                     </div>
-                    <h3>Find My Phone</h3>
-                    <p>Lost your phone? Play a sound on it from your Mac.</p>
+                    <h3 data-i18n="feat.find.title">Find My Phone</h3>
+                    <p data-i18n="feat.find.desc">Lost your phone? Play a sound on it from your Mac.</p>
                 </div>
                 <!-- Screen Mirroring -->
                 <div class="feature-card fade-in fade-in-delay-1">
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                     </div>
-                    <h3>Screen Mirroring</h3>
-                    <p>Mirror your Android screen to your Mac with touch control. Low latency, up to 4K.</p>
+                    <h3 data-i18n="feat.mirror.title">Screen Mirroring</h3>
+                    <p data-i18n="feat.mirror.desc">Mirror your Android screen to your Mac with touch control. Low latency, up to 4K.</p>
                 </div>
                 <!-- Remote File Browser -->
                 <div class="feature-card fade-in fade-in-delay-2">
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
                     </div>
-                    <h3>Remote File Browser</h3>
-                    <p>Browse, download, upload, and manage files on your Android directly from Mac.</p>
+                    <h3 data-i18n="feat.browse.title">Remote File Browser</h3>
+                    <p data-i18n="feat.browse.desc">Browse, download, upload, and manage files on your Android directly from Mac.</p>
                 </div>
             </div>
         </div>
@@ -1000,25 +1174,25 @@
          ============================================ -->
     <section class="section" id="how-it-works">
         <div class="container">
-            <p class="section-label fade-in">How It Works</p>
-            <h2 class="section-title fade-in">Set up in seconds.</h2>
-            <p class="section-subtitle fade-in">No accounts. No cloud. Just two devices and a shared Wi-Fi network.</p>
+            <p class="section-label fade-in" data-i18n="how.label">How It Works</p>
+            <h2 class="section-title fade-in" data-i18n="how.title">Set up in seconds.</h2>
+            <p class="section-subtitle fade-in" data-i18n="how.subtitle">No accounts. No cloud. Just two devices and a shared Wi-Fi network.</p>
 
             <div class="steps">
                 <div class="step fade-in">
                     <div class="step-number">1</div>
-                    <h3>Download</h3>
-                    <p>Get Synclave on both your Mac and Android device.</p>
+                    <h3 data-i18n="how.step1.title">Download</h3>
+                    <p data-i18n="how.step1.desc">Get Synclave on both your Mac and Android device.</p>
                 </div>
                 <div class="step fade-in fade-in-delay-1">
                     <div class="step-number">2</div>
-                    <h3>Pair</h3>
-                    <p>Scan the QR code displayed on your Mac with your phone.</p>
+                    <h3 data-i18n="how.step2.title">Pair</h3>
+                    <p data-i18n="how.step2.desc">Scan the QR code displayed on your Mac with your phone.</p>
                 </div>
                 <div class="step fade-in fade-in-delay-2">
                     <div class="step-number">3</div>
-                    <h3>Sync</h3>
-                    <p>Everything syncs automatically. That's it.</p>
+                    <h3 data-i18n="how.step3.title">Sync</h3>
+                    <p data-i18n="how.step3.desc">Everything syncs automatically. That's it.</p>
                 </div>
             </div>
         </div>
@@ -1029,24 +1203,24 @@
          ============================================ -->
     <section class="section section-alt" id="security">
         <div class="container">
-            <p class="section-label fade-in">Security</p>
-            <h2 class="section-title fade-in">Privacy by Design.</h2>
+            <p class="section-label fade-in" data-i18n="sec.label">Security</p>
+            <h2 class="section-title fade-in" data-i18n="sec.title">Privacy by Design.</h2>
             <div class="security-content">
-                <p class="fade-in">
+                <p class="fade-in" data-i18n="sec.desc">
                     All data stays on your local network. No cloud. No servers. End-to-end encrypted with TLS and HMAC-SHA256. Your data never leaves your devices.
                 </p>
                 <div class="security-badges fade-in fade-in-delay-1">
                     <div class="badge">
                         <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                        LAN Only
+                        <span data-i18n="sec.badge1">LAN Only</span>
                     </div>
                     <div class="badge">
                         <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                        End-to-End Encrypted
+                        <span data-i18n="sec.badge2">End-to-End Encrypted</span>
                     </div>
                     <div class="badge">
                         <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                        Zero Data Collection
+                        <span data-i18n="sec.badge3">Zero Data Collection</span>
                     </div>
                 </div>
             </div>
@@ -1058,33 +1232,33 @@
          ============================================ -->
     <section class="section" id="pricing">
         <div class="container">
-            <p class="section-label fade-in">Pricing</p>
-            <h2 class="section-title fade-in">One price. Forever yours.</h2>
-            <p class="section-subtitle fade-in">No subscriptions, no recurring fees. Buy once, use forever.</p>
+            <p class="section-label fade-in" data-i18n="price.label">Pricing</p>
+            <h2 class="section-title fade-in" data-i18n="price.title">One price. Forever yours.</h2>
+            <p class="section-subtitle fade-in" data-i18n="price.subtitle">No subscriptions, no recurring fees. Buy once, use forever.</p>
 
             <div class="pricing-card fade-in">
-                <h3 class="pricing-name">Synclave Pro</h3>
+                <h3 class="pricing-name" data-i18n="price.name">Synclave Pro</h3>
                 <div class="pricing-amount">$19.99</div>
-                <p class="pricing-period">Lifetime License</p>
+                <p class="pricing-period" data-i18n="price.period">Lifetime License</p>
                 <ul class="pricing-features">
                     <li>
                         <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                        All features included
+                        <span data-i18n="price.feat1">All features included</span>
                     </li>
                     <li>
                         <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                        Free updates forever
+                        <span data-i18n="price.feat2">Free updates forever</span>
                     </li>
                     <li>
                         <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                        No subscription required
+                        <span data-i18n="price.feat3">No subscription required</span>
                     </li>
                     <li>
                         <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                        Priority email support
+                        <span data-i18n="price.feat4">Priority email support</span>
                     </li>
                 </ul>
-                <a href="#" id="buy-now-btn" class="btn btn-primary">Buy Now</a>
+                <a href="#" id="buy-now-btn" class="btn btn-primary" data-i18n="price.buy">Buy Now</a>
             </div>
         </div>
     </section>
@@ -1094,9 +1268,9 @@
          ============================================ -->
     <section class="section section-alt" id="download">
         <div class="container">
-            <p class="section-label fade-in">Download</p>
-            <h2 class="section-title fade-in">Get Synclave.</h2>
-            <p class="section-subtitle fade-in">Available for macOS and Android. Free to try.</p>
+            <p class="section-label fade-in" data-i18n="dl.label">Download</p>
+            <h2 class="section-title fade-in" data-i18n="dl.title">Get Synclave.</h2>
+            <p class="section-subtitle fade-in" data-i18n="dl.subtitle">Available for macOS and Android. Free to try.</p>
 
             <div class="download-grid">
                 <div class="download-card fade-in">
@@ -1106,11 +1280,11 @@
                             <path d="M15.5 2.5c-1.5.1-3.2 1.05-4 2.3-.7 1.1-1.3 2.8-.5 4.2 1.6.1 3.2-1 4-2.3.7-1.1 1.1-2.7.5-4.2z" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </div>
-                    <h3>Download for macOS</h3>
-                    <p>Requires macOS 13 Ventura or later</p>
+                    <h3 data-i18n="dl.mac.title">Download for macOS</h3>
+                    <p data-i18n="dl.mac.req">Requires macOS 13 Ventura or later</p>
                     <a href="#" id="download-mac" class="btn btn-primary">
                         <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-                        Download
+                        <span data-i18n="dl.mac.btn">Download</span>
                     </a>
                 </div>
                 <div class="download-card fade-in fade-in-delay-1">
@@ -1121,11 +1295,11 @@
                             <circle cx="15.9" cy="14.5" r="1" fill="#3DDC84"/>
                         </svg>
                     </div>
-                    <h3>Download for Android</h3>
-                    <p>Requires Android 8.0 or later</p>
+                    <h3 data-i18n="dl.android.title">Download for Android</h3>
+                    <p data-i18n="dl.android.req">Requires Android 8.0 or later</p>
                     <a href="#" id="download-android" class="btn btn-primary">
                         <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-                        Download
+                        <span data-i18n="dl.android.btn">Download</span>
                     </a>
                 </div>
             </div>
@@ -1140,15 +1314,15 @@
             <div class="footer-inner">
                 <span class="footer-brand">Synclave</span>
                 <ul class="footer-links">
-                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
-                    <li><a href="eula.html">EULA</a></li>
-                    <li><a href="mailto:synclaveapp@gmail.com">Support</a></li>
+                    <li><a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a></li>
+                    <li><a href="eula.html" data-i18n="footer.eula">EULA</a></li>
+                    <li><a href="mailto:synclaveapp@gmail.com" data-i18n="footer.support">Support</a></li>
                 </ul>
             </div>
             <div class="footer-divider"></div>
             <div class="footer-bottom">
-                <span>&copy; 2026 Synclave. All rights reserved.</span>
-                <span>Made in Poland &#x1F1F5;&#x1F1F1;</span>
+                <span data-i18n="footer.rights">&copy; 2026 Synclave. All rights reserved.</span>
+                <span data-i18n="footer.made">Made in Poland &#x1F1F5;&#x1F1F1;</span>
             </div>
         </div>
     </footer>
@@ -1157,9 +1331,589 @@
          JAVASCRIPT
          ============================================ -->
     <script>
-        // Scroll animations with IntersectionObserver
+        // ============================================
+        // TRANSLATIONS
+        // ============================================
+        var translations = {
+            en: {
+                "nav.features": "Features",
+                "nav.download": "Download",
+                "nav.pricing": "Pricing",
+                "nav.buy": "Buy Now",
+                "hero.title1": "Your Android. Your Mac.",
+                "hero.title2": "One Ecosystem.",
+                "hero.subtitle": "Synclave seamlessly connects your Android phone with your Mac. Notifications, clipboard, files, calls, messages\u00a0\u2014 everything in sync.",
+                "hero.download_mac": "Download for Mac",
+                "hero.download_android": "Download for Android",
+                "hero.preview": "App Preview",
+                "features.label": "Features",
+                "features.title": "Everything you need.<br>Nothing you don't.",
+                "features.subtitle": "Synclave bridges the gap between Android and macOS with features that feel native on both platforms.",
+                "feat.notif.title": "Notification Mirroring",
+                "feat.notif.desc": "See your Android notifications on your Mac in real-time.",
+                "feat.clip.title": "Clipboard Sync",
+                "feat.clip.desc": "Copy on one device, paste on the other. Text, images, links\u00a0\u2014 instantly.",
+                "feat.file.title": "File Transfer",
+                "feat.file.desc": "Drag and drop files between devices at up to 40\u00a0MB/s.",
+                "feat.photo.title": "Photo Sync",
+                "feat.photo.desc": "Automatically sync your camera roll with smart deduplication.",
+                "feat.sms.title": "SMS & Calls",
+                "feat.sms.desc": "Read, reply to messages and manage calls right from your Mac.",
+                "feat.cam.title": "Remote Camera",
+                "feat.cam.desc": "Use your Android camera as a webcam on your Mac in 4K.",
+                "feat.lock.title": "Proximity Lock",
+                "feat.lock.desc": "Auto-lock your Mac when you walk away, unlock when you return.",
+                "feat.find.title": "Find My Phone",
+                "feat.find.desc": "Lost your phone? Play a sound on it from your Mac.",
+                "feat.mirror.title": "Screen Mirroring",
+                "feat.mirror.desc": "Mirror your Android screen to your Mac with touch control. Low latency, up to 4K.",
+                "feat.browse.title": "Remote File Browser",
+                "feat.browse.desc": "Browse, download, upload, and manage files on your Android directly from Mac.",
+                "how.label": "How It Works",
+                "how.title": "Set up in seconds.",
+                "how.subtitle": "No accounts. No cloud. Just two devices and a shared Wi-Fi network.",
+                "how.step1.title": "Download",
+                "how.step1.desc": "Get Synclave on both your Mac and Android device.",
+                "how.step2.title": "Pair",
+                "how.step2.desc": "Scan the QR code displayed on your Mac with your phone.",
+                "how.step3.title": "Sync",
+                "how.step3.desc": "Everything syncs automatically. That's it.",
+                "sec.label": "Security",
+                "sec.title": "Privacy by Design.",
+                "sec.desc": "All data stays on your local network. No cloud. No servers. End-to-end encrypted with TLS and HMAC-SHA256. Your data never leaves your devices.",
+                "sec.badge1": "LAN Only",
+                "sec.badge2": "End-to-End Encrypted",
+                "sec.badge3": "Zero Data Collection",
+                "price.label": "Pricing",
+                "price.title": "One price. Forever yours.",
+                "price.subtitle": "No subscriptions, no recurring fees. Buy once, use forever.",
+                "price.name": "Synclave Pro",
+                "price.period": "Lifetime License",
+                "price.feat1": "All features included",
+                "price.feat2": "Free updates forever",
+                "price.feat3": "No subscription required",
+                "price.feat4": "Priority email support",
+                "price.buy": "Buy Now",
+                "dl.label": "Download",
+                "dl.title": "Get Synclave.",
+                "dl.subtitle": "Available for macOS and Android. Free to try.",
+                "dl.mac.title": "Download for macOS",
+                "dl.mac.req": "Requires macOS 13 Ventura or later",
+                "dl.mac.btn": "Download",
+                "dl.android.title": "Download for Android",
+                "dl.android.req": "Requires Android 8.0 or later",
+                "dl.android.btn": "Download",
+                "footer.privacy": "Privacy Policy",
+                "footer.eula": "EULA",
+                "footer.support": "Support",
+                "footer.rights": "\u00a9 2026 Synclave. All rights reserved.",
+                "footer.made": "Made in Poland \ud83c\uddf5\ud83c\uddf1"
+            },
+            pl: {
+                "nav.features": "Funkcje",
+                "nav.download": "Pobierz",
+                "nav.pricing": "Cennik",
+                "nav.buy": "Kup teraz",
+                "hero.title1": "Tw\u00f3j Android. Tw\u00f3j Mac.",
+                "hero.title2": "Jeden ekosystem.",
+                "hero.subtitle": "Synclave p\u0142ynnie \u0142\u0105czy Twojego Androida z Makiem. Powiadomienia, schowek, pliki, po\u0142\u0105czenia, wiadomo\u015bci\u00a0\u2014 wszystko zsynchronizowane.",
+                "hero.download_mac": "Pobierz na Maca",
+                "hero.download_android": "Pobierz na Androida",
+                "hero.preview": "Podgl\u0105d aplikacji",
+                "features.label": "Funkcje",
+                "features.title": "Wszystko, czego potrzebujesz.<br>Nic ponadto.",
+                "features.subtitle": "Synclave \u0142\u0105czy Androida z macOS oferuj\u0105c funkcje, kt\u00f3re dzia\u0142aj\u0105 natywnie na obu platformach.",
+                "feat.notif.title": "Powiadomienia",
+                "feat.notif.desc": "Widzisz powiadomienia z Androida na Macu w czasie rzeczywistym.",
+                "feat.clip.title": "Synchronizacja schowka",
+                "feat.clip.desc": "Kopiuj na jednym urz\u0105dzeniu, wklej na drugim. Tekst, obrazy, linki\u00a0\u2014 natychmiast.",
+                "feat.file.title": "Transfer plik\u00f3w",
+                "feat.file.desc": "Przeci\u0105gnij i upu\u015b\u0107 pliki mi\u0119dzy urz\u0105dzeniami z pr\u0119dko\u015bci\u0105 do 40\u00a0MB/s.",
+                "feat.photo.title": "Synchronizacja zdj\u0119\u0107",
+                "feat.photo.desc": "Automatyczna synchronizacja zdj\u0119\u0107 z inteligentnym wykrywaniem duplikat\u00f3w.",
+                "feat.sms.title": "SMS i po\u0142\u0105czenia",
+                "feat.sms.desc": "Czytaj, odpowiadaj na wiadomo\u015bci i zarz\u0105dzaj po\u0142\u0105czeniami z Maca.",
+                "feat.cam.title": "Zdalna kamera",
+                "feat.cam.desc": "U\u017cyj kamery Androida jako kamery internetowej na Macu w 4K.",
+                "feat.lock.title": "Blokada zbli\u017ceniowa",
+                "feat.lock.desc": "Mac blokuje si\u0119 gdy odchodzisz, odblokowuje gdy wracasz.",
+                "feat.find.title": "Znajd\u017a telefon",
+                "feat.find.desc": "Zgubi\u0142e\u015b telefon? Odtw\u00f3rz d\u017awi\u0119k z Maca.",
+                "feat.mirror.title": "Mirroring ekranu",
+                "feat.mirror.desc": "Wy\u015bwietlaj ekran Androida na Macu ze sterowaniem dotykowym. Niska latencja, do 4K.",
+                "feat.browse.title": "Przegl\u0105darka plik\u00f3w",
+                "feat.browse.desc": "Przegl\u0105daj, pobieraj, wysy\u0142aj i zarz\u0105dzaj plikami na Androidzie bezpo\u015brednio z Maca.",
+                "how.label": "Jak to dzia\u0142a",
+                "how.title": "Konfiguracja w sekundy.",
+                "how.subtitle": "Bez kont. Bez chmury. Tylko dwa urz\u0105dzenia i wsp\u00f3lna sie\u0107 Wi-Fi.",
+                "how.step1.title": "Pobierz",
+                "how.step1.desc": "Zainstaluj Synclave na Macu i Androidzie.",
+                "how.step2.title": "Sparuj",
+                "how.step2.desc": "Zeskanuj kod QR wy\u015bwietlony na Macu telefonem.",
+                "how.step3.title": "Synchronizuj",
+                "how.step3.desc": "Wszystko synchronizuje si\u0119 automatycznie. To wszystko.",
+                "sec.label": "Bezpiecze\u0144stwo",
+                "sec.title": "Prywatno\u015b\u0107 w projekcie.",
+                "sec.desc": "Wszystkie dane zostaj\u0105 w Twojej sieci lokalnej. Bez chmury. Bez serwer\u00f3w. Szyfrowanie TLS i HMAC-SHA256. Twoje dane nigdy nie opuszczaj\u0105 Twoich urz\u0105dze\u0144.",
+                "sec.badge1": "Tylko LAN",
+                "sec.badge2": "Szyfrowanie E2E",
+                "sec.badge3": "Zero zbierania danych",
+                "price.label": "Cennik",
+                "price.title": "Jedna cena. Na zawsze Twoje.",
+                "price.subtitle": "Bez subskrypcji, bez op\u0142at cyklicznych. Kup raz, u\u017cywaj na zawsze.",
+                "price.name": "Synclave Pro",
+                "price.period": "Licencja do\u017cywotnia",
+                "price.feat1": "Wszystkie funkcje w zestawie",
+                "price.feat2": "Darmowe aktualizacje na zawsze",
+                "price.feat3": "Bez subskrypcji",
+                "price.feat4": "Priorytetowe wsparcie email",
+                "price.buy": "Kup teraz",
+                "dl.label": "Pobierz",
+                "dl.title": "Pobierz Synclave.",
+                "dl.subtitle": "Dost\u0119pne na macOS i Androida. Spr\u00f3buj za darmo.",
+                "dl.mac.title": "Pobierz na macOS",
+                "dl.mac.req": "Wymaga macOS 13 Ventura lub nowszego",
+                "dl.mac.btn": "Pobierz",
+                "dl.android.title": "Pobierz na Androida",
+                "dl.android.req": "Wymaga Androida 8.0 lub nowszego",
+                "dl.android.btn": "Pobierz",
+                "footer.privacy": "Polityka prywatno\u015bci",
+                "footer.eula": "Licencja",
+                "footer.support": "Wsparcie",
+                "footer.rights": "\u00a9 2026 Synclave. Wszelkie prawa zastrze\u017cone.",
+                "footer.made": "Stworzone w Polsce \ud83c\uddf5\ud83c\uddf1"
+            },
+            es: {
+                "nav.features": "Funciones",
+                "nav.download": "Descargar",
+                "nav.pricing": "Precios",
+                "nav.buy": "Comprar",
+                "hero.title1": "Tu Android. Tu Mac.",
+                "hero.title2": "Un ecosistema.",
+                "hero.subtitle": "Synclave conecta tu tel\u00e9fono Android con tu Mac. Notificaciones, portapapeles, archivos, llamadas, mensajes\u00a0\u2014 todo sincronizado.",
+                "hero.download_mac": "Descargar para Mac",
+                "hero.download_android": "Descargar para Android",
+                "hero.preview": "Vista previa",
+                "features.label": "Funciones",
+                "features.title": "Todo lo que necesitas.<br>Nada que no.",
+                "features.subtitle": "Synclave conecta Android y macOS con funciones nativas en ambas plataformas.",
+                "feat.notif.title": "Notificaciones",
+                "feat.notif.desc": "Ve las notificaciones de tu Android en tu Mac en tiempo real.",
+                "feat.clip.title": "Portapapeles sincronizado",
+                "feat.clip.desc": "Copia en un dispositivo, pega en el otro. Texto, im\u00e1genes, enlaces\u00a0\u2014 al instante.",
+                "feat.file.title": "Transferencia de archivos",
+                "feat.file.desc": "Arrastra y suelta archivos entre dispositivos a hasta 40\u00a0MB/s.",
+                "feat.photo.title": "Sincronizaci\u00f3n de fotos",
+                "feat.photo.desc": "Sincroniza autom\u00e1ticamente tu galer\u00eda con deduplicaci\u00f3n inteligente.",
+                "feat.sms.title": "SMS y llamadas",
+                "feat.sms.desc": "Lee, responde mensajes y gestiona llamadas desde tu Mac.",
+                "feat.cam.title": "C\u00e1mara remota",
+                "feat.cam.desc": "Usa la c\u00e1mara de tu Android como webcam en tu Mac en 4K.",
+                "feat.lock.title": "Bloqueo por proximidad",
+                "feat.lock.desc": "Bloquea tu Mac al alejarte, desbloqu\u00e9alo al volver.",
+                "feat.find.title": "Buscar mi tel\u00e9fono",
+                "feat.find.desc": "\u00bfPerdiste tu tel\u00e9fono? Reproduce un sonido desde tu Mac.",
+                "feat.mirror.title": "Espejo de pantalla",
+                "feat.mirror.desc": "Refleja la pantalla de tu Android en tu Mac con control t\u00e1ctil. Baja latencia, hasta 4K.",
+                "feat.browse.title": "Explorador remoto",
+                "feat.browse.desc": "Explora, descarga, sube y gestiona archivos en tu Android desde Mac.",
+                "how.label": "C\u00f3mo funciona",
+                "how.title": "Configura en segundos.",
+                "how.subtitle": "Sin cuentas. Sin nube. Solo dos dispositivos y una red Wi-Fi compartida.",
+                "how.step1.title": "Descarga",
+                "how.step1.desc": "Obt\u00e9n Synclave en tu Mac y Android.",
+                "how.step2.title": "Vincula",
+                "how.step2.desc": "Escanea el c\u00f3digo QR de tu Mac con el tel\u00e9fono.",
+                "how.step3.title": "Sincroniza",
+                "how.step3.desc": "Todo se sincroniza autom\u00e1ticamente. Eso es todo.",
+                "sec.label": "Seguridad",
+                "sec.title": "Privacidad por dise\u00f1o.",
+                "sec.desc": "Todos los datos permanecen en tu red local. Sin nube. Sin servidores. Cifrado E2E con TLS y HMAC-SHA256.",
+                "sec.badge1": "Solo LAN",
+                "sec.badge2": "Cifrado E2E",
+                "sec.badge3": "Sin recolecci\u00f3n de datos",
+                "price.label": "Precios",
+                "price.title": "Un precio. Para siempre.",
+                "price.subtitle": "Sin suscripciones ni pagos recurrentes. Compra una vez, \u00fasalo siempre.",
+                "price.name": "Synclave Pro",
+                "price.period": "Licencia de por vida",
+                "price.feat1": "Todas las funciones incluidas",
+                "price.feat2": "Actualizaciones gratuitas",
+                "price.feat3": "Sin suscripci\u00f3n",
+                "price.feat4": "Soporte prioritario por email",
+                "price.buy": "Comprar",
+                "dl.label": "Descargar",
+                "dl.title": "Obt\u00e9n Synclave.",
+                "dl.subtitle": "Disponible para macOS y Android. Prueba gratis.",
+                "dl.mac.title": "Descargar para macOS",
+                "dl.mac.req": "Requiere macOS 13 Ventura o posterior",
+                "dl.mac.btn": "Descargar",
+                "dl.android.title": "Descargar para Android",
+                "dl.android.req": "Requiere Android 8.0 o posterior",
+                "dl.android.btn": "Descargar",
+                "footer.privacy": "Pol\u00edtica de privacidad",
+                "footer.eula": "EULA",
+                "footer.support": "Soporte",
+                "footer.rights": "\u00a9 2026 Synclave. Todos los derechos reservados.",
+                "footer.made": "Hecho en Polonia \ud83c\uddf5\ud83c\uddf1"
+            },
+            it: {
+                "nav.features": "Funzioni",
+                "nav.download": "Scarica",
+                "nav.pricing": "Prezzi",
+                "nav.buy": "Acquista",
+                "hero.title1": "Il tuo Android. Il tuo Mac.",
+                "hero.title2": "Un ecosistema.",
+                "hero.subtitle": "Synclave collega il tuo telefono Android al Mac. Notifiche, appunti, file, chiamate, messaggi\u00a0\u2014 tutto sincronizzato.",
+                "hero.download_mac": "Scarica per Mac",
+                "hero.download_android": "Scarica per Android",
+                "hero.preview": "Anteprima app",
+                "features.label": "Funzioni",
+                "features.title": "Tutto ci\u00f2 che serve.<br>Niente di pi\u00f9.",
+                "features.subtitle": "Synclave collega Android e macOS con funzioni native su entrambe le piattaforme.",
+                "feat.notif.title": "Notifiche",
+                "feat.notif.desc": "Visualizza le notifiche Android sul Mac in tempo reale.",
+                "feat.clip.title": "Sincronizzazione appunti",
+                "feat.clip.desc": "Copia su un dispositivo, incolla sull\u2019altro. Testo, immagini, link\u00a0\u2014 istantaneamente.",
+                "feat.file.title": "Trasferimento file",
+                "feat.file.desc": "Trascina i file tra i dispositivi fino a 40\u00a0MB/s.",
+                "feat.photo.title": "Sincronizzazione foto",
+                "feat.photo.desc": "Sincronizza automaticamente il rullino con deduplicazione intelligente.",
+                "feat.sms.title": "SMS e chiamate",
+                "feat.sms.desc": "Leggi, rispondi ai messaggi e gestisci le chiamate dal Mac.",
+                "feat.cam.title": "Fotocamera remota",
+                "feat.cam.desc": "Usa la fotocamera Android come webcam sul Mac in 4K.",
+                "feat.lock.title": "Blocco di prossimit\u00e0",
+                "feat.lock.desc": "Blocca il Mac quando ti allontani, sblocca quando torni.",
+                "feat.find.title": "Trova il telefono",
+                "feat.find.desc": "Hai perso il telefono? Riproduci un suono dal Mac.",
+                "feat.mirror.title": "Mirroring schermo",
+                "feat.mirror.desc": "Specchia lo schermo Android sul Mac con controllo touch. Bassa latenza, fino a 4K.",
+                "feat.browse.title": "Esplora file remoto",
+                "feat.browse.desc": "Sfoglia, scarica, carica e gestisci file sul tuo Android direttamente dal Mac.",
+                "how.label": "Come funziona",
+                "how.title": "Configurazione in pochi secondi.",
+                "how.subtitle": "Nessun account. Nessun cloud. Solo due dispositivi e una rete Wi-Fi condivisa.",
+                "how.step1.title": "Scarica",
+                "how.step1.desc": "Installa Synclave su Mac e Android.",
+                "how.step2.title": "Associa",
+                "how.step2.desc": "Scansiona il codice QR visualizzato sul Mac con il telefono.",
+                "how.step3.title": "Sincronizza",
+                "how.step3.desc": "Tutto si sincronizza automaticamente. Fatto.",
+                "sec.label": "Sicurezza",
+                "sec.title": "Privacy by Design.",
+                "sec.desc": "Tutti i dati restano nella tua rete locale. Nessun cloud. Nessun server. Crittografia E2E con TLS e HMAC-SHA256.",
+                "sec.badge1": "Solo LAN",
+                "sec.badge2": "Crittografia E2E",
+                "sec.badge3": "Zero raccolta dati",
+                "price.label": "Prezzi",
+                "price.title": "Un prezzo. Per sempre tuo.",
+                "price.subtitle": "Nessun abbonamento, nessun costo ricorrente. Acquista una volta, usa per sempre.",
+                "price.name": "Synclave Pro",
+                "price.period": "Licenza a vita",
+                "price.feat1": "Tutte le funzioni incluse",
+                "price.feat2": "Aggiornamenti gratuiti per sempre",
+                "price.feat3": "Nessun abbonamento",
+                "price.feat4": "Supporto email prioritario",
+                "price.buy": "Acquista",
+                "dl.label": "Scarica",
+                "dl.title": "Scarica Synclave.",
+                "dl.subtitle": "Disponibile per macOS e Android. Prova gratuita.",
+                "dl.mac.title": "Scarica per macOS",
+                "dl.mac.req": "Richiede macOS 13 Ventura o successivo",
+                "dl.mac.btn": "Scarica",
+                "dl.android.title": "Scarica per Android",
+                "dl.android.req": "Richiede Android 8.0 o successivo",
+                "dl.android.btn": "Scarica",
+                "footer.privacy": "Privacy Policy",
+                "footer.eula": "EULA",
+                "footer.support": "Supporto",
+                "footer.rights": "\u00a9 2026 Synclave. Tutti i diritti riservati.",
+                "footer.made": "Fatto in Polonia \ud83c\uddf5\ud83c\uddf1"
+            },
+            zh: {
+                "nav.features": "\u529f\u80fd",
+                "nav.download": "\u4e0b\u8f7d",
+                "nav.pricing": "\u4ef7\u683c",
+                "nav.buy": "\u7acb\u5373\u8d2d\u4e70",
+                "hero.title1": "\u4f60\u7684 Android\u3002\u4f60\u7684 Mac\u3002",
+                "hero.title2": "\u4e00\u4e2a\u751f\u6001\u7cfb\u7edf\u3002",
+                "hero.subtitle": "Synclave \u5c06\u4f60\u7684 Android \u624b\u673a\u4e0e Mac \u65e0\u7f1d\u8fde\u63a5\u3002\u901a\u77e5\u3001\u526a\u8d34\u677f\u3001\u6587\u4ef6\u3001\u7535\u8bdd\u3001\u6d88\u606f\u00a0\u2014 \u4e00\u5207\u540c\u6b65\u3002",
+                "hero.download_mac": "\u4e0b\u8f7d Mac \u7248",
+                "hero.download_android": "\u4e0b\u8f7d Android \u7248",
+                "hero.preview": "\u5e94\u7528\u9884\u89c8",
+                "features.label": "\u529f\u80fd",
+                "features.title": "\u4f60\u9700\u8981\u7684\u4e00\u5207\u3002<br>\u6ca1\u6709\u591a\u4f59\u3002",
+                "features.subtitle": "Synclave \u4ee5\u539f\u751f\u4f53\u9a8c\u8fde\u63a5 Android \u548c macOS\u3002",
+                "feat.notif.title": "\u901a\u77e5\u955c\u50cf",
+                "feat.notif.desc": "\u5728 Mac \u4e0a\u5b9e\u65f6\u67e5\u770b Android \u901a\u77e5\u3002",
+                "feat.clip.title": "\u526a\u8d34\u677f\u540c\u6b65",
+                "feat.clip.desc": "\u5728\u4e00\u53f0\u8bbe\u5907\u4e0a\u590d\u5236\uff0c\u5728\u53e6\u4e00\u53f0\u7c98\u8d34\u3002\u6587\u5b57\u3001\u56fe\u7247\u3001\u94fe\u63a5\u00a0\u2014 \u5373\u65f6\u540c\u6b65\u3002",
+                "feat.file.title": "\u6587\u4ef6\u4f20\u8f93",
+                "feat.file.desc": "\u5728\u8bbe\u5907\u4e4b\u95f4\u62d6\u653e\u6587\u4ef6\uff0c\u901f\u5ea6\u9ad8\u8fbe 40\u00a0MB/s\u3002",
+                "feat.photo.title": "\u7167\u7247\u540c\u6b65",
+                "feat.photo.desc": "\u81ea\u52a8\u540c\u6b65\u76f8\u518c\uff0c\u667a\u80fd\u53bb\u91cd\u3002",
+                "feat.sms.title": "\u77ed\u4fe1\u548c\u7535\u8bdd",
+                "feat.sms.desc": "\u5728 Mac \u4e0a\u9605\u8bfb\u3001\u56de\u590d\u6d88\u606f\u548c\u7ba1\u7406\u7535\u8bdd\u3002",
+                "feat.cam.title": "\u8fdc\u7a0b\u6444\u50cf\u5934",
+                "feat.cam.desc": "\u5c06 Android \u6444\u50cf\u5934\u7528\u4f5c Mac \u7684 4K \u7f51\u7edc\u6444\u50cf\u5934\u3002",
+                "feat.lock.title": "\u8fd1\u8ddd\u79bb\u9501\u5b9a",
+                "feat.lock.desc": "\u79bb\u5f00\u65f6\u81ea\u52a8\u9501\u5b9a Mac\uff0c\u56de\u6765\u65f6\u81ea\u52a8\u89e3\u9501\u3002",
+                "feat.find.title": "\u67e5\u627e\u624b\u673a",
+                "feat.find.desc": "\u624b\u673a\u4e22\u4e86\uff1f\u4ece Mac \u64ad\u653e\u58f0\u97f3\u3002",
+                "feat.mirror.title": "\u5c4f\u5e55\u955c\u50cf",
+                "feat.mirror.desc": "\u5c06 Android \u5c4f\u5e55\u955c\u50cf\u5230 Mac\uff0c\u652f\u6301\u89e6\u63a7\u3002\u4f4e\u5ef6\u8fdf\uff0c\u6700\u9ad8 4K\u3002",
+                "feat.browse.title": "\u8fdc\u7a0b\u6587\u4ef6\u6d4f\u89c8",
+                "feat.browse.desc": "\u76f4\u63a5\u4ece Mac \u6d4f\u89c8\u3001\u4e0b\u8f7d\u3001\u4e0a\u4f20\u548c\u7ba1\u7406 Android \u6587\u4ef6\u3002",
+                "how.label": "\u4f7f\u7528\u65b9\u6cd5",
+                "how.title": "\u79d2\u901f\u8bbe\u7f6e\u3002",
+                "how.subtitle": "\u65e0\u9700\u8d26\u6237\u3002\u65e0\u9700\u4e91\u7aef\u3002\u53ea\u9700\u4e24\u53f0\u8bbe\u5907\u548c\u5171\u4eab Wi-Fi\u3002",
+                "how.step1.title": "\u4e0b\u8f7d",
+                "how.step1.desc": "\u5728 Mac \u548c Android \u4e0a\u5b89\u88c5 Synclave\u3002",
+                "how.step2.title": "\u914d\u5bf9",
+                "how.step2.desc": "\u7528\u624b\u673a\u626b\u63cf Mac \u4e0a\u663e\u793a\u7684\u4e8c\u7ef4\u7801\u3002",
+                "how.step3.title": "\u540c\u6b65",
+                "how.step3.desc": "\u4e00\u5207\u81ea\u52a8\u540c\u6b65\u3002\u5c31\u8fd9\u6837\u3002",
+                "sec.label": "\u5b89\u5168",
+                "sec.title": "\u9690\u79c1\u4f18\u5148\u8bbe\u8ba1\u3002",
+                "sec.desc": "\u6240\u6709\u6570\u636e\u7559\u5728\u672c\u5730\u7f51\u7edc\u3002\u65e0\u4e91\u7aef\u3002\u65e0\u670d\u52a1\u5668\u3002TLS \u548c HMAC-SHA256 \u7aef\u5230\u7aef\u52a0\u5bc6\u3002",
+                "sec.badge1": "\u4ec5\u5c40\u57df\u7f51",
+                "sec.badge2": "\u7aef\u5230\u7aef\u52a0\u5bc6",
+                "sec.badge3": "\u96f6\u6570\u636e\u6536\u96c6",
+                "price.label": "\u4ef7\u683c",
+                "price.title": "\u4e00\u6b21\u4ed8\u8d39\u3002\u6c38\u4e45\u62e5\u6709\u3002",
+                "price.subtitle": "\u65e0\u8ba2\u9605\uff0c\u65e0\u5faa\u73af\u8d39\u7528\u3002\u4e00\u6b21\u8d2d\u4e70\uff0c\u6c38\u4e45\u4f7f\u7528\u3002",
+                "price.name": "Synclave Pro",
+                "price.period": "\u7ec8\u8eab\u8bb8\u53ef\u8bc1",
+                "price.feat1": "\u5305\u542b\u6240\u6709\u529f\u80fd",
+                "price.feat2": "\u6c38\u4e45\u514d\u8d39\u66f4\u65b0",
+                "price.feat3": "\u65e0\u9700\u8ba2\u9605",
+                "price.feat4": "\u4f18\u5148\u90ae\u4ef6\u652f\u6301",
+                "price.buy": "\u7acb\u5373\u8d2d\u4e70",
+                "dl.label": "\u4e0b\u8f7d",
+                "dl.title": "\u83b7\u53d6 Synclave\u3002",
+                "dl.subtitle": "\u652f\u6301 macOS \u548c Android\u3002\u514d\u8d39\u8bd5\u7528\u3002",
+                "dl.mac.title": "\u4e0b\u8f7d macOS \u7248",
+                "dl.mac.req": "\u9700\u8981 macOS 13 Ventura \u6216\u66f4\u9ad8\u7248\u672c",
+                "dl.mac.btn": "\u4e0b\u8f7d",
+                "dl.android.title": "\u4e0b\u8f7d Android \u7248",
+                "dl.android.req": "\u9700\u8981 Android 8.0 \u6216\u66f4\u9ad8\u7248\u672c",
+                "dl.android.btn": "\u4e0b\u8f7d",
+                "footer.privacy": "\u9690\u79c1\u653f\u7b56",
+                "footer.eula": "\u8bb8\u53ef\u534f\u8bae",
+                "footer.support": "\u652f\u6301",
+                "footer.rights": "\u00a9 2026 Synclave\u3002\u4fdd\u7559\u6240\u6709\u6743\u5229\u3002",
+                "footer.made": "\u5236\u9020\u4e8e\u6ce2\u5170 \ud83c\uddf5\ud83c\uddf1"
+            },
+            hi: {
+                "nav.features": "\u0935\u093f\u0936\u0947\u0937\u0924\u093e\u090f\u0901",
+                "nav.download": "\u0921\u093e\u0909\u0928\u0932\u094b\u0921",
+                "nav.pricing": "\u092e\u0942\u0932\u094d\u092f",
+                "nav.buy": "\u0905\u092d\u0940 \u0916\u0930\u0940\u0926\u0947\u0902",
+                "hero.title1": "\u0906\u092a\u0915\u093e Android\u0964 \u0906\u092a\u0915\u093e Mac\u0964",
+                "hero.title2": "\u090f\u0915 \u0907\u0915\u094b\u0938\u093f\u0938\u094d\u091f\u092e\u0964",
+                "hero.subtitle": "Synclave \u0906\u092a\u0915\u0947 Android \u092b\u094b\u0928 \u0915\u094b Mac \u0938\u0947 \u091c\u094b\u0921\u093c\u0924\u093e \u0939\u0948\u0964 \u0928\u094b\u091f\u093f\u092b\u093f\u0915\u0947\u0936\u0928, \u0915\u094d\u0932\u093f\u092a\u092c\u094b\u0930\u094d\u0921, \u092b\u093e\u0907\u0932\u0947\u0902, \u0915\u0949\u0932, \u0938\u0902\u0926\u0947\u0936\u00a0\u2014 \u0938\u092c \u0938\u093f\u0902\u0915\u094d\u0930\u094b\u0928\u093e\u0907\u091c\u093c\u094d\u0921\u0964",
+                "hero.download_mac": "Mac \u0915\u0947 \u0932\u093f\u090f \u0921\u093e\u0909\u0928\u0932\u094b\u0921",
+                "hero.download_android": "Android \u0915\u0947 \u0932\u093f\u090f \u0921\u093e\u0909\u0928\u0932\u094b\u0921",
+                "hero.preview": "\u0910\u092a \u092a\u094d\u0930\u0940\u0935\u094d\u092f\u0942",
+                "features.label": "\u0935\u093f\u0936\u0947\u0937\u0924\u093e\u090f\u0901",
+                "features.title": "\u0906\u092a\u0915\u094b \u091c\u094b \u091a\u093e\u0939\u093f\u090f \u0938\u092c \u0915\u0941\u091b\u0964<br>\u0915\u0941\u091b \u092d\u0940 \u0905\u0928\u093e\u0935\u0936\u094d\u092f\u0915 \u0928\u0939\u0940\u0902\u0964",
+                "features.subtitle": "Synclave Android \u0914\u0930 macOS \u0915\u094b \u0928\u0947\u091f\u093f\u0935 \u0905\u0928\u0941\u092d\u0935 \u0915\u0947 \u0938\u093e\u0925 \u091c\u094b\u0921\u093c\u0924\u093e \u0939\u0948\u0964",
+                "feat.notif.title": "\u0928\u094b\u091f\u093f\u092b\u093f\u0915\u0947\u0936\u0928 \u092e\u093f\u0930\u0930\u093f\u0902\u0917",
+                "feat.notif.desc": "\u0905\u092a\u0928\u0947 Mac \u092a\u0930 \u0930\u093f\u092f\u0932 \u091f\u093e\u0907\u092e \u092e\u0947\u0902 Android \u0928\u094b\u091f\u093f\u092b\u093f\u0915\u0947\u0936\u0928 \u0926\u0947\u0916\u0947\u0902\u0964",
+                "feat.clip.title": "\u0915\u094d\u0932\u093f\u092a\u092c\u094b\u0930\u094d\u0921 \u0938\u093f\u0902\u0915",
+                "feat.clip.desc": "\u090f\u0915 \u0921\u093f\u0935\u093e\u0907\u0938 \u092a\u0930 \u0915\u0949\u092a\u0940 \u0915\u0930\u0947\u0902, \u0926\u0942\u0938\u0930\u0947 \u092a\u0930 \u092a\u0947\u0938\u094d\u091f \u0915\u0930\u0947\u0902\u0964 \u091f\u0947\u0915\u094d\u0938\u094d\u091f, \u0907\u092e\u0947\u091c, \u0932\u093f\u0902\u0915\u00a0\u2014 \u0924\u0941\u0930\u0902\u0924\u0964",
+                "feat.file.title": "\u092b\u093e\u0907\u0932 \u091f\u094d\u0930\u093e\u0902\u0938\u092b\u0930",
+                "feat.file.desc": "40\u00a0MB/s \u0924\u0915 \u0915\u0940 \u0938\u094d\u092a\u0940\u0921 \u0938\u0947 \u0921\u093f\u0935\u093e\u0907\u0938\u094b\u0902 \u0915\u0947 \u092c\u0940\u091a \u092b\u093e\u0907\u0932\u0947\u0902 \u0921\u094d\u0930\u0948\u0917 \u0914\u0930 \u0921\u094d\u0930\u0949\u092a \u0915\u0930\u0947\u0902\u0964",
+                "feat.photo.title": "\u092b\u094b\u091f\u094b \u0938\u093f\u0902\u0915",
+                "feat.photo.desc": "\u0938\u094d\u092e\u093e\u0930\u094d\u091f \u0921\u0940\u0921\u092a\u094d\u0932\u093f\u0915\u0947\u0936\u0928 \u0915\u0947 \u0938\u093e\u0925 \u0915\u0948\u092e\u0930\u093e \u0930\u094b\u0932 \u0911\u091f\u094b\u092e\u0948\u091f\u093f\u0915 \u0938\u093f\u0902\u0915\u0964",
+                "feat.sms.title": "SMS \u0914\u0930 \u0915\u0949\u0932",
+                "feat.sms.desc": "Mac \u0938\u0947 \u0938\u0902\u0926\u0947\u0936 \u092a\u0922\u093c\u0947\u0902, \u091c\u0935\u093e\u092c \u0926\u0947\u0902 \u0914\u0930 \u0915\u0949\u0932 \u092a\u094d\u0930\u092c\u0902\u0927\u093f\u0924 \u0915\u0930\u0947\u0902\u0964",
+                "feat.cam.title": "\u0930\u093f\u092e\u094b\u091f \u0915\u0948\u092e\u0930\u093e",
+                "feat.cam.desc": "Android \u0915\u0948\u092e\u0930\u093e \u0915\u094b Mac \u092a\u0930 4K \u0935\u0947\u092c\u0915\u0948\u092e \u0915\u0947 \u0930\u0942\u092a \u092e\u0947\u0902 \u0909\u092a\u092f\u094b\u0917 \u0915\u0930\u0947\u0902\u0964",
+                "feat.lock.title": "\u092a\u094d\u0930\u0949\u0915\u094d\u0938\u093f\u092e\u093f\u091f\u0940 \u0932\u0949\u0915",
+                "feat.lock.desc": "\u0926\u0942\u0930 \u091c\u093e\u0928\u0947 \u092a\u0930 Mac \u0911\u091f\u094b-\u0932\u0949\u0915, \u0935\u093e\u092a\u0938 \u0906\u0928\u0947 \u092a\u0930 \u0905\u0928\u0932\u0949\u0915\u0964",
+                "feat.find.title": "\u092b\u094b\u0928 \u0916\u094b\u091c\u0947\u0902",
+                "feat.find.desc": "\u092b\u094b\u0928 \u0916\u094b \u0917\u092f\u093e? Mac \u0938\u0947 \u0927\u094d\u0935\u0928\u093f \u092c\u091c\u093e\u090f\u0902\u0964",
+                "feat.mirror.title": "\u0938\u094d\u0915\u094d\u0930\u0940\u0928 \u092e\u093f\u0930\u0930\u093f\u0902\u0917",
+                "feat.mirror.desc": "Android \u0938\u094d\u0915\u094d\u0930\u0940\u0928 \u0915\u094b Mac \u092a\u0930 \u091f\u091a \u0915\u0902\u091f\u094d\u0930\u094b\u0932 \u0915\u0947 \u0938\u093e\u0925 \u092e\u093f\u0930\u0930 \u0915\u0930\u0947\u0902\u0964 \u0915\u092e \u0932\u0947\u091f\u0947\u0902\u0938\u0940, 4K \u0924\u0915\u0964",
+                "feat.browse.title": "\u0930\u093f\u092e\u094b\u091f \u092b\u093e\u0907\u0932 \u092c\u094d\u0930\u093e\u0909\u091c\u093c\u0930",
+                "feat.browse.desc": "Mac \u0938\u0947 \u0938\u0940\u0927\u0947 Android \u092a\u0930 \u092b\u093e\u0907\u0932\u0947\u0902 \u092c\u094d\u0930\u093e\u0909\u091c\u093c, \u0921\u093e\u0909\u0928\u0932\u094b\u0921, \u0905\u092a\u0932\u094b\u0921 \u0914\u0930 \u092a\u094d\u0930\u092c\u0902\u0927\u093f\u0924 \u0915\u0930\u0947\u0902\u0964",
+                "how.label": "\u0915\u0948\u0938\u0947 \u0915\u093e\u092e \u0915\u0930\u0924\u093e \u0939\u0948",
+                "how.title": "\u0938\u0947\u0915\u0902\u0921\u094b\u0902 \u092e\u0947\u0902 \u0938\u0947\u091f\u0905\u092a\u0964",
+                "how.subtitle": "\u0915\u094b\u0908 \u0905\u0915\u093e\u0909\u0902\u091f \u0928\u0939\u0940\u0902\u0964 \u0915\u094b\u0908 \u0915\u094d\u0932\u093e\u0909\u0921 \u0928\u0939\u0940\u0902\u0964 \u092c\u0938 \u0926\u094b \u0921\u093f\u0935\u093e\u0907\u0938 \u0914\u0930 \u090f\u0915 Wi-Fi\u0964",
+                "how.step1.title": "\u0921\u093e\u0909\u0928\u0932\u094b\u0921",
+                "how.step1.desc": "Mac \u0914\u0930 Android \u092a\u0930 Synclave \u0907\u0902\u0938\u094d\u091f\u0949\u0932 \u0915\u0930\u0947\u0902\u0964",
+                "how.step2.title": "\u092a\u0947\u092f\u0930",
+                "how.step2.desc": "\u092b\u094b\u0928 \u0938\u0947 Mac \u092a\u0930 QR \u0915\u094b\u0921 \u0938\u094d\u0915\u0948\u0928 \u0915\u0930\u0947\u0902\u0964",
+                "how.step3.title": "\u0938\u093f\u0902\u0915",
+                "how.step3.desc": "\u0938\u092c \u0911\u091f\u094b\u092e\u0948\u091f\u093f\u0915 \u0938\u093f\u0902\u0915 \u0939\u094b\u0924\u093e \u0939\u0948\u0964 \u092c\u0938 \u0907\u0924\u0928\u093e \u0939\u0940\u0964",
+                "sec.label": "\u0938\u0941\u0930\u0915\u094d\u0937\u093e",
+                "sec.title": "\u0921\u093f\u091c\u093c\u093e\u0907\u0928 \u0926\u094d\u0935\u093e\u0930\u093e \u0917\u094b\u092a\u0928\u0940\u092f\u0924\u093e\u0964",
+                "sec.desc": "\u0938\u092d\u0940 \u0921\u0947\u091f\u093e \u0906\u092a\u0915\u0947 \u0932\u094b\u0915\u0932 \u0928\u0947\u091f\u0935\u0930\u094d\u0915 \u092e\u0947\u0902 \u0930\u0939\u0924\u093e \u0939\u0948\u0964 \u0915\u094b\u0908 \u0915\u094d\u0932\u093e\u0909\u0921 \u0928\u0939\u0940\u0902\u0964 TLS \u0914\u0930 HMAC-SHA256 E2E \u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928\u0964",
+                "sec.badge1": "\u0915\u0947\u0935\u0932 LAN",
+                "sec.badge2": "E2E \u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928",
+                "sec.badge3": "\u091c\u093c\u0940\u0930\u094b \u0921\u0947\u091f\u093e \u0938\u0902\u0917\u094d\u0930\u0939",
+                "price.label": "\u092e\u0942\u0932\u094d\u092f",
+                "price.title": "\u090f\u0915 \u0915\u0940\u092e\u0924\u0964 \u0939\u092e\u0947\u0936\u093e \u0906\u092a\u0915\u093e\u0964",
+                "price.subtitle": "\u0915\u094b\u0908 \u0938\u092c\u094d\u0938\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928 \u0928\u0939\u0940\u0902\u0964 \u090f\u0915 \u092c\u093e\u0930 \u0916\u0930\u0940\u0926\u0947\u0902, \u0939\u092e\u0947\u0936\u093e \u0909\u092a\u092f\u094b\u0917 \u0915\u0930\u0947\u0902\u0964",
+                "price.name": "Synclave Pro",
+                "price.period": "\u0906\u091c\u0940\u0935\u0928 \u0932\u093e\u0907\u0938\u0947\u0902\u0938",
+                "price.feat1": "\u0938\u092d\u0940 \u0935\u093f\u0936\u0947\u0937\u0924\u093e\u090f\u0901 \u0936\u093e\u092e\u093f\u0932",
+                "price.feat2": "\u0939\u092e\u0947\u0936\u093e \u092e\u0941\u092b\u094d\u0924 \u0905\u092a\u0921\u0947\u091f",
+                "price.feat3": "\u0938\u092c\u094d\u0938\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928 \u0928\u0939\u0940\u0902",
+                "price.feat4": "\u092a\u094d\u0930\u093e\u0925\u092e\u093f\u0915\u0924\u093e \u0908\u092e\u0947\u0932 \u0938\u092a\u094b\u0930\u094d\u091f",
+                "price.buy": "\u0905\u092d\u0940 \u0916\u0930\u0940\u0926\u0947\u0902",
+                "dl.label": "\u0921\u093e\u0909\u0928\u0932\u094b\u0921",
+                "dl.title": "Synclave \u092a\u094d\u0930\u093e\u092a\u094d\u0924 \u0915\u0930\u0947\u0902\u0964",
+                "dl.subtitle": "macOS \u0914\u0930 Android \u0915\u0947 \u0932\u093f\u090f \u0909\u092a\u0932\u092c\u094d\u0927\u0964 \u092e\u0941\u092b\u094d\u0924 \u092e\u0947\u0902 \u0906\u091c\u093c\u092e\u093e\u090f\u0902\u0964",
+                "dl.mac.title": "macOS \u0915\u0947 \u0932\u093f\u090f \u0921\u093e\u0909\u0928\u0932\u094b\u0921",
+                "dl.mac.req": "macOS 13 Ventura \u092f\u093e \u092c\u093e\u0926 \u0915\u093e \u0938\u0902\u0938\u094d\u0915\u0930\u0923 \u0906\u0935\u0936\u094d\u092f\u0915",
+                "dl.mac.btn": "\u0921\u093e\u0909\u0928\u0932\u094b\u0921",
+                "dl.android.title": "Android \u0915\u0947 \u0932\u093f\u090f \u0921\u093e\u0909\u0928\u0932\u094b\u0921",
+                "dl.android.req": "Android 8.0 \u092f\u093e \u092c\u093e\u0926 \u0915\u093e \u0938\u0902\u0938\u094d\u0915\u0930\u0923 \u0906\u0935\u0936\u094d\u092f\u0915",
+                "dl.android.btn": "\u0921\u093e\u0909\u0928\u0932\u094b\u0921",
+                "footer.privacy": "\u0917\u094b\u092a\u0928\u0940\u092f\u0924\u093e \u0928\u0940\u0924\u093f",
+                "footer.eula": "EULA",
+                "footer.support": "\u0938\u092a\u094b\u0930\u094d\u091f",
+                "footer.rights": "\u00a9 2026 Synclave\u0964 \u0938\u0930\u094d\u0935\u093e\u0927\u093f\u0915\u093e\u0930 \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924\u0964",
+                "footer.made": "\u092a\u094b\u0932\u0948\u0902\u0921 \u092e\u0947\u0902 \u092c\u0928\u093e \ud83c\uddf5\ud83c\uddf1"
+            }
+        };
+
+        // ============================================
+        // i18n ENGINE
+        // ============================================
+        var langNames = { en: 'EN', pl: 'PL', es: 'ES', it: 'IT', zh: 'ZH', hi: 'HI' };
+        var supportedLangs = ['en', 'pl', 'es', 'it', 'zh', 'hi'];
+
+        function detectLanguage() {
+            // Check localStorage first
+            var saved = localStorage.getItem('synclave-lang');
+            if (saved && translations[saved]) return saved;
+
+            // Auto-detect from browser
+            var browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+            // Check exact match first (e.g. "pl", "zh")
+            var short = browserLang.split('-')[0];
+            if (translations[short]) return short;
+
+            return 'en';
+        }
+
+        function applyLanguage(lang) {
+            if (!translations[lang]) lang = 'en';
+
+            var t = translations[lang];
+
+            // Apply textContent translations
+            document.querySelectorAll('[data-i18n]').forEach(function(el) {
+                var key = el.getAttribute('data-i18n');
+                if (t[key] !== undefined) {
+                    el.textContent = t[key];
+                }
+            });
+
+            // Apply innerHTML translations (for keys containing <br> etc.)
+            document.querySelectorAll('[data-i18n-html]').forEach(function(el) {
+                var key = el.getAttribute('data-i18n-html');
+                if (t[key] !== undefined) {
+                    el.innerHTML = t[key];
+                }
+            });
+
+            // Update html lang attribute
+            document.documentElement.lang = lang;
+
+            // Update language picker displays
+            var code = langNames[lang] || lang.toUpperCase();
+            var currentLangEl = document.getElementById('current-lang');
+            var mobileCurrentLangEl = document.getElementById('mobile-current-lang');
+            if (currentLangEl) currentLangEl.textContent = code;
+            if (mobileCurrentLangEl) mobileCurrentLangEl.textContent = code;
+
+            // Update active states in dropdowns
+            document.querySelectorAll('.lang-dropdown a, .mobile-lang-dropdown a').forEach(function(a) {
+                if (a.getAttribute('data-lang') === lang) {
+                    a.classList.add('active');
+                } else {
+                    a.classList.remove('active');
+                }
+            });
+
+            // Save to localStorage
+            localStorage.setItem('synclave-lang', lang);
+        }
+
+        // ============================================
+        // LANGUAGE PICKER LOGIC
+        // ============================================
         (function() {
-            const observer = new IntersectionObserver(function(entries) {
+            // Desktop picker
+            var langToggle = document.getElementById('lang-toggle');
+            var langDropdown = document.getElementById('lang-dropdown');
+
+            langToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                langDropdown.classList.toggle('open');
+                // Close mobile dropdown if open
+                var mobileDd = document.getElementById('mobile-lang-dropdown');
+                if (mobileDd) mobileDd.classList.remove('open');
+            });
+
+            langDropdown.querySelectorAll('a').forEach(function(a) {
+                a.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var lang = this.getAttribute('data-lang');
+                    applyLanguage(lang);
+                    langDropdown.classList.remove('open');
+                });
+            });
+
+            // Mobile picker
+            var mobileLangToggle = document.getElementById('mobile-lang-toggle');
+            var mobileLangDropdown = document.getElementById('mobile-lang-dropdown');
+
+            mobileLangToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                mobileLangDropdown.classList.toggle('open');
+                // Close desktop dropdown if open
+                langDropdown.classList.remove('open');
+            });
+
+            mobileLangDropdown.querySelectorAll('a').forEach(function(a) {
+                a.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var lang = this.getAttribute('data-lang');
+                    applyLanguage(lang);
+                    mobileLangDropdown.classList.remove('open');
+                });
+            });
+
+            // Close dropdowns on outside click
+            document.addEventListener('click', function() {
+                langDropdown.classList.remove('open');
+                mobileLangDropdown.classList.remove('open');
+            });
+
+            // Prevent closing when clicking inside dropdowns
+            langDropdown.addEventListener('click', function(e) { e.stopPropagation(); });
+            mobileLangDropdown.addEventListener('click', function(e) { e.stopPropagation(); });
+        })();
+
+        // ============================================
+        // APPLY LANGUAGE ON LOAD
+        // ============================================
+        (function() {
+            var lang = detectLanguage();
+            applyLanguage(lang);
+        })();
+
+        // ============================================
+        // SCROLL ANIMATIONS
+        // ============================================
+        (function() {
+            var observer = new IntersectionObserver(function(entries) {
                 entries.forEach(function(entry) {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('visible');
@@ -1175,7 +1929,9 @@
             });
         })();
 
-        // Mobile menu toggle
+        // ============================================
+        // MOBILE MENU TOGGLE
+        // ============================================
         (function() {
             var hamburger = document.getElementById('hamburger');
             var mobileMenu = document.getElementById('mobile-menu');
@@ -1194,7 +1950,9 @@
             });
         })();
 
-        // Navbar opacity on scroll
+        // ============================================
+        // NAVBAR SHADOW ON SCROLL
+        // ============================================
         (function() {
             var nav = document.querySelector('.nav');
             var scrolled = false;
