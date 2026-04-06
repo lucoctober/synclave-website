@@ -8,6 +8,8 @@
     <meta name="keywords" content="Synclave, Android Mac sync, clipboard sync, notification mirroring, file transfer, SMS from Mac">
     <meta name="author" content="Synclave">
     <link rel="canonical" href="https://synclave.app">
+    <link rel="icon" type="image/png" href="favicon-64.png">
+    <link rel="apple-touch-icon" href="icon-256.png">
 
     <!-- Open Graph -->
     <meta property="og:title" content="Synclave — Your Android. Your Mac. One Ecosystem.">
@@ -139,6 +141,15 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-logo-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
         }
 
         .nav-links {
@@ -998,7 +1009,7 @@
          ============================================ -->
     <nav class="nav" role="navigation">
         <div class="nav-inner">
-            <a href="#" class="nav-logo">Synclave</a>
+            <a href="#" class="nav-logo"><img src="icon-256.png" alt="Synclave" class="nav-logo-icon">Synclave</a>
             <ul class="nav-links">
                 <li><a href="#features" data-i18n="nav.features">Features</a></li>
                 <li><a href="#download" data-i18n="nav.download">Download</a></li>
@@ -1312,7 +1323,7 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-inner">
-                <span class="footer-brand">Synclave</span>
+                <span class="footer-brand"><img src="icon-256.png" alt="" style="width:24px;height:24px;border-radius:5px;vertical-align:middle;margin-right:8px;">Synclave</span>
                 <ul class="footer-links">
                     <li><a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a></li>
                     <li><a href="eula.html" data-i18n="footer.eula">EULA</a></li>
