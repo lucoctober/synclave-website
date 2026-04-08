@@ -23,984 +23,7 @@
     <meta name="twitter:title" content="Synclave — Your Android. Your Mac. One Ecosystem.">
     <meta name="twitter:description" content="Seamlessly connect your Android phone with your Mac. Notifications, clipboard, files, calls, messages — everything in sync.">
     <meta name="twitter:image" content="https://synclave.app/og-image.png">
-
-    <style>
-        /* ============================================
-           RESET & BASE
-           ============================================ */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --blue-start: #007AFF;
-            --blue-end: #5856D6;
-            --blue-gradient: linear-gradient(135deg, #007AFF, #5856D6);
-            --blue-gradient-hover: linear-gradient(135deg, #0066DD, #4B49C8);
-            --text-primary: #1d1d1f;
-            --text-secondary: #6e6e73;
-            --text-tertiary: #86868b;
-            --bg-primary: #ffffff;
-            --bg-secondary: #f5f5f7;
-            --bg-card: #ffffff;
-            --border-color: rgba(0, 0, 0, 0.06);
-            --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
-            --shadow-card-hover: 0 8px 30px rgba(0, 0, 0, 0.1), 0 0 1px rgba(0, 0, 0, 0.1);
-            --shadow-nav: 0 1px 0 rgba(0, 0, 0, 0.08);
-            --radius-sm: 12px;
-            --radius-md: 18px;
-            --radius-lg: 24px;
-            --radius-xl: 30px;
-            --max-width: 1120px;
-            --nav-height: 52px;
-            --transition-base: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
-        }
-
-        html {
-            scroll-behavior: smooth;
-            -webkit-text-size-adjust: 100%;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
-                         'Helvetica Neue', Helvetica, Arial, sans-serif;
-            color: var(--text-primary);
-            background: var(--bg-primary);
-            line-height: 1.5;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            overflow-x: hidden;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        img { max-width: 100%; }
-
-        .container {
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* ============================================
-           ANIMATIONS
-           ============================================ */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s cubic-bezier(0.25, 0.1, 0.25, 1),
-                        transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .fade-in-delay-1 { transition-delay: 0.1s; }
-        .fade-in-delay-2 { transition-delay: 0.2s; }
-        .fade-in-delay-3 { transition-delay: 0.3s; }
-        .fade-in-delay-4 { transition-delay: 0.4s; }
-
-        /* ============================================
-           NAVIGATION
-           ============================================ */
-        .nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: var(--nav-height);
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.72);
-            backdrop-filter: saturate(180%) blur(20px);
-            -webkit-backdrop-filter: saturate(180%) blur(20px);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .nav-inner {
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 0 24px;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .nav-logo {
-            font-size: 21px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            background: var(--blue-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-logo-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 6px;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 32px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            font-size: 14px;
-            font-weight: 400;
-            color: var(--text-secondary);
-            transition: color var(--transition-base);
-        }
-
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
-
-        .nav-cta {
-            font-size: 14px;
-            font-weight: 500;
-            color: #fff !important;
-            background: var(--blue-gradient);
-            padding: 8px 20px;
-            border-radius: 980px;
-            transition: transform var(--transition-base), box-shadow var(--transition-base);
-            -webkit-text-fill-color: #fff !important;
-        }
-
-        .nav-cta:hover {
-            transform: scale(1.04);
-            box-shadow: 0 4px 16px rgba(0, 122, 255, 0.3);
-        }
-
-        /* Hamburger */
-        .nav-hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            padding: 8px;
-            background: none;
-            border: none;
-            z-index: 1001;
-        }
-
-        .nav-hamburger span {
-            display: block;
-            width: 20px;
-            height: 1.5px;
-            background: var(--text-primary);
-            border-radius: 2px;
-            transition: all var(--transition-base);
-        }
-
-        .nav-hamburger.active span:nth-child(1) {
-            transform: rotate(45deg) translate(4.5px, 4.5px);
-        }
-        .nav-hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
-        .nav-hamburger.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(4.5px, -4.5px);
-        }
-
-        /* Mobile menu */
-        .nav-mobile {
-            display: none;
-            position: fixed;
-            top: var(--nav-height);
-            left: 0;
-            right: 0;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: saturate(180%) blur(20px);
-            -webkit-backdrop-filter: saturate(180%) blur(20px);
-            padding: 24px;
-            border-bottom: 1px solid var(--border-color);
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .nav-mobile.open {
-            display: flex;
-        }
-
-        .nav-mobile a {
-            display: block;
-            padding: 12px 0;
-            font-size: 17px;
-            font-weight: 500;
-            color: var(--text-primary);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .nav-mobile a:last-child {
-            border-bottom: none;
-            color: #007AFF;
-        }
-
-        /* ============================================
-           LANGUAGE PICKER
-           ============================================ */
-        .lang-picker {
-            position: relative;
-            list-style: none;
-        }
-
-        .lang-btn {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            background: none;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 5px 10px;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            transition: all var(--transition-base);
-        }
-
-        .lang-btn:hover {
-            color: var(--text-primary);
-            border-color: rgba(0, 0, 0, 0.15);
-        }
-
-        .lang-btn svg {
-            flex-shrink: 0;
-        }
-
-        .lang-dropdown {
-            display: none;
-            position: absolute;
-            top: calc(100% + 6px);
-            right: 0;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: saturate(180%) blur(20px);
-            -webkit-backdrop-filter: saturate(180%) blur(20px);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-            min-width: 140px;
-            overflow: hidden;
-            z-index: 1002;
-        }
-
-        .lang-dropdown.open {
-            display: block;
-        }
-
-        .lang-dropdown a {
-            display: block;
-            padding: 9px 16px;
-            font-size: 14px;
-            font-weight: 400;
-            color: var(--text-primary);
-            transition: background var(--transition-base);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .lang-dropdown a:last-child {
-            border-bottom: none;
-        }
-
-        .lang-dropdown a:hover {
-            background: var(--bg-secondary);
-        }
-
-        .lang-dropdown a.active {
-            color: #007AFF;
-            font-weight: 500;
-        }
-
-        /* Mobile language picker */
-        .mobile-lang-picker {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border-color);
-            position: relative;
-        }
-
-        .mobile-lang-btn {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            background: none;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 6px 12px;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 15px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            transition: all var(--transition-base);
-        }
-
-        .mobile-lang-btn:hover {
-            color: var(--text-primary);
-        }
-
-        .mobile-lang-dropdown {
-            display: none;
-            position: absolute;
-            bottom: calc(100% + 4px);
-            left: 0;
-            background: rgba(255, 255, 255, 0.98);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-            min-width: 140px;
-            overflow: hidden;
-            z-index: 1003;
-        }
-
-        .mobile-lang-dropdown.open {
-            display: block;
-        }
-
-        .mobile-lang-dropdown a {
-            display: block;
-            padding: 10px 16px;
-            font-size: 15px;
-            font-weight: 400;
-            color: var(--text-primary) !important;
-            border-bottom: 1px solid var(--border-color) !important;
-        }
-
-        .mobile-lang-dropdown a:last-child {
-            border-bottom: none !important;
-        }
-
-        .mobile-lang-dropdown a:hover {
-            background: var(--bg-secondary);
-        }
-
-        .mobile-lang-dropdown a.active {
-            color: #007AFF !important;
-            font-weight: 500;
-        }
-
-        /* ============================================
-           HERO
-           ============================================ */
-        .hero {
-            padding: 140px 0 80px;
-            text-align: center;
-            overflow: hidden;
-        }
-
-        .hero-headline {
-            font-size: clamp(40px, 7vw, 72px);
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.08;
-            color: var(--text-primary);
-            margin-bottom: 20px;
-        }
-
-        .hero-headline .gradient-text {
-            background: var(--blue-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-subtitle {
-            font-size: clamp(17px, 2.5vw, 21px);
-            font-weight: 400;
-            color: var(--text-secondary);
-            max-width: 620px;
-            margin: 0 auto 40px;
-            line-height: 1.5;
-        }
-
-        .hero-ctas {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 64px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 17px;
-            font-weight: 500;
-            padding: 16px 32px;
-            border-radius: 980px;
-            border: none;
-            cursor: pointer;
-            transition: all var(--transition-base);
-            font-family: inherit;
-        }
-
-        .btn-primary {
-            background: var(--blue-gradient);
-            color: #fff;
-        }
-
-        .btn-primary:hover {
-            transform: scale(1.04);
-            box-shadow: 0 6px 24px rgba(0, 122, 255, 0.35);
-        }
-
-        .btn-secondary {
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-        }
-
-        .btn-secondary:hover {
-            background: #ececee;
-            transform: scale(1.04);
-        }
-
-        .btn-icon {
-            width: 20px;
-            height: 20px;
-        }
-
-        .hero-preview {
-            max-width: 900px;
-            margin: 0 auto;
-            aspect-ratio: 16 / 9;
-            background: linear-gradient(145deg, #007AFF, #5856D6, #AF52DE);
-            border-radius: var(--radius-lg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-preview::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.15), transparent 70%);
-        }
-
-        .hero-preview-text {
-            font-size: 20px;
-            font-weight: 500;
-            color: rgba(255, 255, 255, 0.7);
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            z-index: 1;
-        }
-
-        /* ============================================
-           SECTION COMMON
-           ============================================ */
-        .section {
-            padding: 100px 0;
-        }
-
-        .section-alt {
-            background: var(--bg-secondary);
-        }
-
-        .section-label {
-            font-size: 14px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            background: var(--blue-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-align: center;
-            margin-bottom: 12px;
-        }
-
-        .section-title {
-            font-size: clamp(32px, 5vw, 52px);
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            line-height: 1.1;
-            text-align: center;
-            margin-bottom: 16px;
-            color: var(--text-primary);
-        }
-
-        .section-subtitle {
-            font-size: clamp(16px, 2vw, 19px);
-            color: var(--text-secondary);
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto 56px;
-            line-height: 1.5;
-        }
-
-        /* ============================================
-           FEATURES
-           ============================================ */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        .feature-card {
-            background: var(--bg-card);
-            border-radius: var(--radius-md);
-            padding: 32px 24px;
-            text-align: center;
-            box-shadow: var(--shadow-card);
-            transition: all var(--transition-base);
-            border: 1px solid var(--border-color);
-        }
-
-        .feature-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-card-hover);
-        }
-
-        .feature-icon {
-            width: 48px;
-            height: 48px;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, rgba(0, 122, 255, 0.08), rgba(88, 86, 214, 0.08));
-            border-radius: 14px;
-        }
-
-        .feature-icon svg {
-            width: 24px;
-            height: 24px;
-            stroke: #007AFF;
-            stroke-width: 1.8;
-            fill: none;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .feature-card h3 {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 8px;
-            letter-spacing: -0.01em;
-        }
-
-        .feature-card p {
-            font-size: 14px;
-            color: var(--text-secondary);
-            line-height: 1.45;
-        }
-
-        /* ============================================
-           HOW IT WORKS
-           ============================================ */
-        .steps {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .step {
-            text-align: center;
-            position: relative;
-        }
-
-        .step-number {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            background: var(--blue-gradient);
-            color: #fff;
-            font-size: 22px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-        }
-
-        .step h3 {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 8px;
-            letter-spacing: -0.01em;
-        }
-
-        .step p {
-            font-size: 15px;
-            color: var(--text-secondary);
-            line-height: 1.45;
-        }
-
-        .step-connector {
-            display: none;
-        }
-
-        /* ============================================
-           SECURITY
-           ============================================ */
-        .security-content {
-            text-align: center;
-            max-width: 680px;
-            margin: 0 auto;
-        }
-
-        .security-content > p {
-            font-size: clamp(16px, 2vw, 18px);
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin-bottom: 40px;
-        }
-
-        .security-badges {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .badge {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--bg-card);
-            padding: 16px 24px;
-            border-radius: var(--radius-sm);
-            box-shadow: var(--shadow-card);
-            border: 1px solid var(--border-color);
-            font-size: 15px;
-            font-weight: 500;
-        }
-
-        .badge svg {
-            width: 20px;
-            height: 20px;
-            stroke: #34C759;
-            stroke-width: 2;
-            fill: none;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        /* ============================================
-           PRICING
-           ============================================ */
-        .pricing-card {
-            max-width: 440px;
-            margin: 0 auto;
-            background: var(--bg-card);
-            border-radius: var(--radius-lg);
-            padding: 48px 40px;
-            text-align: center;
-            box-shadow: var(--shadow-card);
-            border: 1px solid var(--border-color);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .pricing-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: var(--blue-gradient);
-        }
-
-        .pricing-name {
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            letter-spacing: -0.02em;
-        }
-
-        .pricing-amount {
-            font-size: 56px;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            background: var(--blue-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1.1;
-            margin-bottom: 4px;
-        }
-
-        .pricing-period {
-            font-size: 15px;
-            color: var(--text-tertiary);
-            margin-bottom: 32px;
-        }
-
-        .pricing-features {
-            list-style: none;
-            text-align: left;
-            margin-bottom: 36px;
-        }
-
-        .pricing-features li {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 15px;
-            color: var(--text-secondary);
-            padding: 10px 0;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .pricing-features li:last-child {
-            border-bottom: none;
-        }
-
-        .pricing-features svg {
-            width: 18px;
-            height: 18px;
-            stroke: #34C759;
-            stroke-width: 2;
-            fill: none;
-            flex-shrink: 0;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .pricing-card .btn {
-            width: 100%;
-            justify-content: center;
-            font-size: 17px;
-            padding: 16px 32px;
-        }
-
-        /* ============================================
-           DOWNLOAD
-           ============================================ */
-        .download-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-            max-width: 740px;
-            margin: 0 auto;
-        }
-
-        .download-card {
-            background: var(--bg-card);
-            border-radius: var(--radius-md);
-            padding: 40px 32px;
-            text-align: center;
-            box-shadow: var(--shadow-card);
-            border: 1px solid var(--border-color);
-            transition: all var(--transition-base);
-        }
-
-        .download-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-card-hover);
-        }
-
-        .download-icon {
-            width: 56px;
-            height: 56px;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .download-icon svg {
-            width: 48px;
-            height: 48px;
-        }
-
-        .download-card h3 {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 8px;
-            letter-spacing: -0.01em;
-        }
-
-        .download-card p {
-            font-size: 13px;
-            color: var(--text-tertiary);
-            margin-bottom: 24px;
-        }
-
-        .download-card .btn {
-            width: 100%;
-            justify-content: center;
-        }
-
-        /* ============================================
-           FOOTER
-           ============================================ */
-        .footer {
-            background: #1d1d1f;
-            color: #86868b;
-            padding: 48px 0 32px;
-        }
-
-        .footer-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 32px;
-            margin-bottom: 32px;
-        }
-
-        .footer-brand {
-            font-size: 18px;
-            font-weight: 700;
-            color: #f5f5f7;
-            letter-spacing: -0.5px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 28px;
-            list-style: none;
-        }
-
-        .footer-links a {
-            font-size: 13px;
-            color: #86868b;
-            transition: color var(--transition-base);
-        }
-
-        .footer-links a:hover {
-            color: #f5f5f7;
-        }
-
-        .footer-divider {
-            height: 1px;
-            background: rgba(255, 255, 255, 0.08);
-            margin-bottom: 20px;
-        }
-
-        .footer-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .footer-bottom span {
-            font-size: 12px;
-            color: #6e6e73;
-        }
-
-        /* ============================================
-           RESPONSIVE
-           ============================================ */
-        @media (max-width: 960px) {
-            .features-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            :root {
-                --nav-height: 48px;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .nav-hamburger {
-                display: flex;
-            }
-
-            .hero {
-                padding: 110px 0 60px;
-            }
-
-            .hero-ctas {
-                margin-bottom: 48px;
-            }
-
-            .btn {
-                font-size: 15px;
-                padding: 14px 26px;
-            }
-
-            .section {
-                padding: 72px 0;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 14px;
-            }
-
-            .feature-card {
-                padding: 24px 18px;
-            }
-
-            .steps {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-
-            .download-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-
-            .pricing-card {
-                padding: 36px 28px;
-            }
-
-            .footer-inner {
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-                text-align: center;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-headline {
-                font-size: 36px;
-            }
-
-            .security-badges {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .footer-links {
-                flex-direction: column;
-                gap: 12px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style-2026.css">
 </head>
 <body>
 
@@ -1028,6 +51,12 @@
                         <a href="#" data-lang="hi">&#x0939;&#x093F;&#x0928;&#x094D;&#x0926;&#x0940;</a>
                     </div>
                 </li>
+                <li>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    </button>
+                </li>
                 <li><a href="#buy-now-btn" class="nav-cta" data-i18n="nav.buy">Buy Now</a></li>
             </ul>
             <button class="nav-hamburger" id="hamburger" aria-label="Menu">
@@ -1054,6 +83,13 @@
                     <a href="#" data-lang="hi">&#x0939;&#x093F;&#x0928;&#x094D;&#x0926;&#x0940;</a>
                 </div>
             </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)">
+                <button class="theme-toggle" id="mobile-theme-toggle" aria-label="Toggle theme">
+                    <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+                <span style="font-size:14px;color:var(--t2)">Theme</span>
+            </div>
             <a href="#buy-now-btn" data-i18n="nav.buy">Buy Now</a>
         </div>
     </nav>
@@ -1062,6 +98,13 @@
          HERO
          ============================================ -->
     <section class="hero">
+        <div class="hero-ambient"></div>
+        <!-- particles -->
+        <div class="particle" style="width:4px;height:4px;top:22%;left:15%;animation:pfloat 6s ease-in-out infinite"></div>
+        <div class="particle" style="width:3px;height:3px;top:35%;left:80%;animation:pfloat 8s ease-in-out infinite 1s"></div>
+        <div class="particle" style="width:5px;height:5px;top:60%;left:10%;animation:pfloat 7s ease-in-out infinite 2s"></div>
+        <div class="particle" style="width:3px;height:3px;top:70%;left:88%;animation:pfloat 9s ease-in-out infinite 0.5s"></div>
+        <div class="particle" style="width:4px;height:4px;top:18%;left:55%;animation:pfloat 5s ease-in-out infinite 3s"></div>
         <div class="container">
             <h1 class="hero-headline fade-in">
                 <span data-i18n="hero.title1">Your Android. Your Mac.</span><br>
@@ -1075,13 +118,100 @@
                     <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
                     <span data-i18n="hero.download_mac">Download for Mac</span>
                 </a>
-                <a href="#download" class="btn btn-secondary">
+                <a href="#download" class="btn btn-ghost">
                     <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
                     <span data-i18n="hero.download_android">Download for Android</span>
                 </a>
             </div>
-            <div class="hero-preview fade-in fade-in-delay-3">
-                <span class="hero-preview-text" data-i18n="hero.preview">App Preview</span>
+            <!-- Device mockup -->
+            <div class="hero-device fade-in fade-in-delay-3">
+                <div class="device-mac">
+                    <div class="device-mac-screen">
+                        <div class="device-mac-notch"></div>
+                        <div class="mac-ui">
+                            <div class="mac-bar accent"></div>
+                            <div class="mac-bar w-80"></div>
+                            <div class="mac-bar w-60"></div>
+                            <div class="mac-bar w-90"></div>
+                            <div class="mac-bar w-80"></div>
+                            <div class="mac-bar w-60"></div>
+                        </div>
+                    </div>
+                    <div class="device-mac-base"></div>
+                    <div class="device-mac-stand"></div>
+                </div>
+                <!-- Animated Sync Connection -->
+                <svg class="sync-beam" viewBox="0 0 680 320" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+                    <defs>
+                        <linearGradient id="beam-grad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#007AFF"/>
+                            <stop offset="50%" stop-color="#5856D6"/>
+                            <stop offset="100%" stop-color="#AF52DE"/>
+                        </linearGradient>
+                        <filter id="beam-glow" x="-50%" y="-50%" width="200%" height="200%">
+                            <feGaussianBlur stdDeviation="8" result="blur"/>
+                            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                        <filter id="particle-glow" x="-200%" y="-200%" width="500%" height="500%">
+                            <feGaussianBlur stdDeviation="5" result="blur"/>
+                            <feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+
+                        <!-- Arcs from Mac right edge (x≈420) sweeping up → down to Phone (x≈530) -->
+                        <path id="arc1" d="M 420,120 C 440,-20 540,-20 540,100"/>
+                        <path id="arc2" d="M 430,150 C 460,10 530,10 530,130"/>
+                        <path id="arc-return" d="M 535,115 C 530,-10 450,-10 425,135"/>
+                    </defs>
+
+                    <!-- Main beam arcs (subtle glowing paths) -->
+                    <use href="#arc1" stroke="url(#beam-grad)" stroke-width="2" opacity="0.12" filter="url(#beam-glow)"/>
+                    <use href="#arc2" stroke="url(#beam-grad)" stroke-width="1.2" opacity="0.07"/>
+
+                    <!-- Particle 1: blue, fast, arc1 -->
+                    <circle r="5" fill="#007AFF" filter="url(#particle-glow)" opacity="0">
+                        <animateMotion dur="2s" repeatCount="indefinite" rotate="auto">
+                            <mpath href="#arc1"/>
+                        </animateMotion>
+                        <animate attributeName="r" values="3;6;3" dur="2s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0;1;1;0" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+
+                    <!-- Particle 2: purple, medium, arc2 -->
+                    <circle r="4" fill="#5856D6" filter="url(#particle-glow)" opacity="0">
+                        <animateMotion dur="2.6s" repeatCount="indefinite" rotate="auto" begin="0.7s">
+                            <mpath href="#arc2"/>
+                        </animateMotion>
+                        <animate attributeName="r" values="2.5;5;2.5" dur="2.6s" repeatCount="indefinite" begin="0.7s"/>
+                        <animate attributeName="opacity" values="0;0.85;0.85;0" dur="2.6s" repeatCount="indefinite" begin="0.7s"/>
+                    </circle>
+
+                    <!-- Particle 3: magenta, slow, arc1 again (staggered) -->
+                    <circle r="4" fill="#AF52DE" filter="url(#particle-glow)" opacity="0">
+                        <animateMotion dur="3s" repeatCount="indefinite" rotate="auto" begin="1.5s">
+                            <mpath href="#arc1"/>
+                        </animateMotion>
+                        <animate attributeName="r" values="3;5.5;3" dur="3s" repeatCount="indefinite" begin="1.5s"/>
+                        <animate attributeName="opacity" values="0;0.9;0.9;0" dur="3s" repeatCount="indefinite" begin="1.5s"/>
+                    </circle>
+
+                    <!-- Return particle: green, Phone → Mac -->
+                    <circle r="3.5" fill="#34C759" filter="url(#particle-glow)" opacity="0">
+                        <animateMotion dur="3.4s" repeatCount="indefinite" rotate="auto" begin="0.3s">
+                            <mpath href="#arc-return"/>
+                        </animateMotion>
+                        <animate attributeName="r" values="2;4;2" dur="3.4s" repeatCount="indefinite" begin="0.3s"/>
+                        <animate attributeName="opacity" values="0;0.75;0.75;0" dur="3.4s" repeatCount="indefinite" begin="0.3s"/>
+                    </circle>
+                </svg>
+                <div class="device-phone">
+                    <div class="device-phone-screen">
+                        <div class="phone-notch"></div>
+                        <div class="phone-bar w-85"></div>
+                        <div class="phone-bar accent"></div>
+                        <div class="phone-bar"></div>
+                        <div class="phone-bar w-85"></div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1095,86 +225,86 @@
             <h2 class="section-title fade-in" data-i18n-html="features.title">Everything you need.<br>Nothing you don't.</h2>
             <p class="section-subtitle fade-in" data-i18n="features.subtitle">Synclave bridges the gap between Android and macOS with features that feel native on both platforms.</p>
 
-            <div class="features-grid">
-                <!-- Notification Mirroring -->
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 1 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <div class="features-bento">
+                <!-- Notification Mirroring — wide -->
+                <div class="f-wide fade-in">
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 1 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+                        <h3 data-i18n="feat.notif.title">Notification Mirroring</h3>
+                        <p data-i18n="feat.notif.desc">See your Android notifications on your Mac in real-time.</p>
                     </div>
-                    <h3 data-i18n="feat.notif.title">Notification Mirroring</h3>
-                    <p data-i18n="feat.notif.desc">See your Android notifications on your Mac in real-time.</p>
-                </div>
-                <!-- Clipboard Sync -->
-                <div class="feature-card fade-in fade-in-delay-1">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
-                    </div>
-                    <h3 data-i18n="feat.clip.title">Clipboard Sync</h3>
-                    <p data-i18n="feat.clip.desc">Copy on one device, paste on the other. Text, images, links&nbsp;&mdash; instantly.</p>
-                </div>
-                <!-- File Transfer -->
-                <div class="feature-card fade-in fade-in-delay-2">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-7-7z"/><polyline points="13 2 13 9 20 9"/></svg>
-                    </div>
-                    <h3 data-i18n="feat.file.title">File Transfer</h3>
-                    <p data-i18n="feat.file.desc">Drag and drop files between devices at up to 40&nbsp;MB/s.</p>
-                </div>
-                <!-- Photo Sync -->
-                <div class="feature-card fade-in fade-in-delay-3">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                    </div>
-                    <h3 data-i18n="feat.photo.title">Photo Sync</h3>
-                    <p data-i18n="feat.photo.desc">Automatically sync your camera roll with smart deduplication.</p>
                 </div>
                 <!-- SMS & Calls -->
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z"/></svg>
+                <div class="fade-in fade-in-delay-1">
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z"/></svg></div>
+                        <h3 data-i18n="feat.sms.title">SMS &amp; Calls</h3>
+                        <p data-i18n="feat.sms.desc">Read, reply to messages and manage calls right from your Mac.</p>
                     </div>
-                    <h3 data-i18n="feat.sms.title">SMS &amp; Calls</h3>
-                    <p data-i18n="feat.sms.desc">Read, reply to messages and manage calls right from your Mac.</p>
+                </div>
+                <!-- Clipboard Sync -->
+                <div class="fade-in fade-in-delay-1">
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div>
+                        <h3 data-i18n="feat.clip.title">Clipboard Sync</h3>
+                        <p data-i18n="feat.clip.desc">Copy on one device, paste on the other. Text, images, links&nbsp;&mdash; instantly.</p>
+                    </div>
+                </div>
+                <!-- File Transfer -->
+                <div class="fade-in fade-in-delay-2">
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-7-7z"/><polyline points="13 2 13 9 20 9"/></svg></div>
+                        <h3 data-i18n="feat.file.title">File Transfer</h3>
+                        <p data-i18n="feat.file.desc">Drag and drop files between devices at up to 40&nbsp;MB/s.</p>
+                    </div>
+                </div>
+                <!-- Screen Mirroring — wide -->
+                <div class="f-wide fade-in fade-in-delay-2">
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+                        <h3 data-i18n="feat.mirror.title">Screen Mirroring</h3>
+                        <p data-i18n="feat.mirror.desc">Mirror your Android screen to your Mac with touch control. Low latency, up to 4K.</p>
+                    </div>
+                </div>
+                <!-- Photo Sync -->
+                <div class="fade-in">
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+                        <h3 data-i18n="feat.photo.title">Photo Sync</h3>
+                        <p data-i18n="feat.photo.desc">Automatically sync your camera roll with smart deduplication.</p>
+                    </div>
                 </div>
                 <!-- Remote Camera -->
-                <div class="feature-card fade-in fade-in-delay-1">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                <div class="fade-in fade-in-delay-1">
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+                        <h3 data-i18n="feat.cam.title">Remote Camera</h3>
+                        <p data-i18n="feat.cam.desc">Use your Android camera as a webcam on your Mac in 4K.</p>
                     </div>
-                    <h3 data-i18n="feat.cam.title">Remote Camera</h3>
-                    <p data-i18n="feat.cam.desc">Use your Android camera as a webcam on your Mac in 4K.</p>
                 </div>
                 <!-- Proximity Lock -->
-                <div class="feature-card fade-in fade-in-delay-2">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <div class="fade-in fade-in-delay-2">
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+                        <h3 data-i18n="feat.lock.title">Proximity Lock</h3>
+                        <p data-i18n="feat.lock.desc">Auto-lock your Mac when you walk away, unlock when you return.</p>
                     </div>
-                    <h3 data-i18n="feat.lock.title">Proximity Lock</h3>
-                    <p data-i18n="feat.lock.desc">Auto-lock your Mac when you walk away, unlock when you return.</p>
                 </div>
                 <!-- Find My Phone -->
-                <div class="feature-card fade-in fade-in-delay-3">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <div class="fade-in fade-in-delay-3">
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+                        <h3 data-i18n="feat.find.title">Find My Phone</h3>
+                        <p data-i18n="feat.find.desc">Lost your phone? Play a sound on it from your Mac.</p>
                     </div>
-                    <h3 data-i18n="feat.find.title">Find My Phone</h3>
-                    <p data-i18n="feat.find.desc">Lost your phone? Play a sound on it from your Mac.</p>
-                </div>
-                <!-- Screen Mirroring -->
-                <div class="feature-card fade-in fade-in-delay-1">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                    </div>
-                    <h3 data-i18n="feat.mirror.title">Screen Mirroring</h3>
-                    <p data-i18n="feat.mirror.desc">Mirror your Android screen to your Mac with touch control. Low latency, up to 4K.</p>
                 </div>
                 <!-- Remote File Browser -->
-                <div class="feature-card fade-in fade-in-delay-2">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <div class="fade-in fade-in-delay-3">
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+                        <h3 data-i18n="feat.browse.title">Remote File Browser</h3>
+                        <p data-i18n="feat.browse.desc">Browse, download, upload, and manage files on your Android directly from Mac.</p>
                     </div>
-                    <h3 data-i18n="feat.browse.title">Remote File Browser</h3>
-                    <p data-i18n="feat.browse.desc">Browse, download, upload, and manage files on your Android directly from Mac.</p>
                 </div>
             </div>
         </div>
@@ -1189,19 +319,19 @@
             <h2 class="section-title fade-in" data-i18n="how.title">Set up in seconds.</h2>
             <p class="section-subtitle fade-in" data-i18n="how.subtitle">No accounts. No cloud. Just two devices and a shared Wi-Fi network.</p>
 
-            <div class="steps">
+            <div class="steps-timeline">
                 <div class="step fade-in">
-                    <div class="step-number">1</div>
+                    <div class="step-number"><div class="step-number-inner">1</div></div>
                     <h3 data-i18n="how.step1.title">Download</h3>
                     <p data-i18n="how.step1.desc">Get Synclave on both your Mac and Android device.</p>
                 </div>
                 <div class="step fade-in fade-in-delay-1">
-                    <div class="step-number">2</div>
+                    <div class="step-number"><div class="step-number-inner">2</div></div>
                     <h3 data-i18n="how.step2.title">Pair</h3>
                     <p data-i18n="how.step2.desc">Scan the QR code displayed on your Mac with your phone.</p>
                 </div>
                 <div class="step fade-in fade-in-delay-2">
-                    <div class="step-number">3</div>
+                    <div class="step-number"><div class="step-number-inner">3</div></div>
                     <h3 data-i18n="how.step3.title">Sync</h3>
                     <p data-i18n="how.step3.desc">Everything syncs automatically. That's it.</p>
                 </div>
@@ -1216,10 +346,11 @@
         <div class="container">
             <p class="section-label fade-in" data-i18n="sec.label">Security</p>
             <h2 class="section-title fade-in" data-i18n="sec.title">Privacy by Design.</h2>
-            <div class="security-content">
-                <p class="fade-in" data-i18n="sec.desc">
-                    All data stays on your local network. No cloud. No servers. End-to-end encrypted with TLS and HMAC-SHA256. Your data never leaves your devices.
-                </p>
+            <div class="security-wrap fade-in">
+                <div class="shield-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <p data-i18n="sec.desc">All data stays on your local network. No cloud. No servers. End-to-end encrypted with TLS and HMAC-SHA256. Your data never leaves your devices.</p>
                 <div class="security-badges fade-in fade-in-delay-1">
                     <div class="badge">
                         <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
@@ -1247,29 +378,32 @@
             <h2 class="section-title fade-in" data-i18n="price.title">One price. Forever yours.</h2>
             <p class="section-subtitle fade-in" data-i18n="price.subtitle">No subscriptions, no recurring fees. Buy once, use forever.</p>
 
-            <div class="pricing-card fade-in">
-                <h3 class="pricing-name" data-i18n="price.name">Synclave Pro</h3>
-                <div class="pricing-amount">$19.99</div>
-                <p class="pricing-period" data-i18n="price.period">Lifetime License</p>
-                <ul class="pricing-features">
-                    <li>
-                        <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                        <span data-i18n="price.feat1">All features included</span>
-                    </li>
-                    <li>
-                        <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                        <span data-i18n="price.feat2">Free updates forever</span>
-                    </li>
-                    <li>
-                        <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                        <span data-i18n="price.feat3">No subscription required</span>
-                    </li>
-                    <li>
-                        <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                        <span data-i18n="price.feat4">Priority email support</span>
-                    </li>
-                </ul>
-                <a href="#" id="buy-now-btn" class="btn btn-primary" data-i18n="price.buy">Buy Now</a>
+            <div class="pricing-outer fade-in">
+                <div class="pricing-card">
+                    <span class="pricing-badge">ONE-TIME</span>
+                    <h3 class="pricing-name" data-i18n="price.name">Synclave Pro</h3>
+                    <div class="pricing-amount">$19.99</div>
+                    <p class="pricing-period" data-i18n="price.period">Lifetime License</p>
+                    <ul class="pricing-features">
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            <span data-i18n="price.feat1">All features included</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            <span data-i18n="price.feat2">Free updates forever</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            <span data-i18n="price.feat3">No subscription required</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            <span data-i18n="price.feat4">Priority email support</span>
+                        </li>
+                    </ul>
+                    <a href="#" id="buy-now-btn" class="btn btn-primary" data-i18n="price.buy">Buy Now</a>
+                </div>
             </div>
         </div>
     </section>
@@ -1287,8 +421,8 @@
                 <div class="download-card fade-in">
                     <div class="download-icon">
                         <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M15.5 2.5c-1.5.1-3.2 1.05-4 2.3-.7 1.1-1.3 2.8-.5 4.2 1.6.1 3.2-1 4-2.3.7-1.1 1.1-2.7.5-4.2z" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83" stroke="#F5F5F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M15.5 2.5c-1.5.1-3.2 1.05-4 2.3-.7 1.1-1.3 2.8-.5 4.2 1.6.1 3.2-1 4-2.3.7-1.1 1.1-2.7.5-4.2z" stroke="#F5F5F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </div>
                     <h3 data-i18n="dl.mac.title">Download for macOS</h3>
@@ -1921,7 +1055,7 @@
         })();
 
         // ============================================
-        // SCROLL ANIMATIONS
+        // SCROLL ANIMATIONS — spring stagger
         // ============================================
         (function() {
             var observer = new IntersectionObserver(function(entries) {
@@ -1930,14 +1064,27 @@
                         entry.target.classList.add('visible');
                     }
                 });
-            }, {
-                threshold: 0.12,
-                rootMargin: '0px 0px -40px 0px'
-            });
+            }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
             document.querySelectorAll('.fade-in').forEach(function(el) {
                 observer.observe(el);
             });
+
+            // Stagger bento grid children
+            var bentoObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        var items = entry.target.querySelectorAll('[class*="fade-in"], .f-wide, .f-tall');
+                        items.forEach(function(item, i) {
+                            setTimeout(function() { item.classList.add('visible'); }, i * 70);
+                        });
+                        bentoObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.05 });
+
+            var bento = document.querySelector('.features-bento');
+            if (bento) bentoObserver.observe(bento);
         })();
 
         // ============================================
@@ -1952,7 +1099,6 @@
                 mobileMenu.classList.toggle('open');
             });
 
-            // Close mobile menu on link click
             mobileMenu.querySelectorAll('a').forEach(function(link) {
                 link.addEventListener('click', function() {
                     hamburger.classList.remove('active');
@@ -1962,21 +1108,46 @@
         })();
 
         // ============================================
-        // NAVBAR SHADOW ON SCROLL
+        // NAVBAR SCROLL STATE
         // ============================================
         (function() {
             var nav = document.querySelector('.nav');
-            var scrolled = false;
-
             window.addEventListener('scroll', function() {
-                if (window.scrollY > 10 && !scrolled) {
-                    nav.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.08)';
-                    scrolled = true;
-                } else if (window.scrollY <= 10 && scrolled) {
-                    nav.style.boxShadow = 'none';
-                    scrolled = false;
+                if (window.scrollY > 40) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
                 }
-            });
+            }, { passive: true });
+        })();
+
+        // ============================================
+        // THEME TOGGLE (light / dark)
+        // ============================================
+        (function() {
+            var html = document.documentElement;
+            var savedTheme = localStorage.getItem('synclave-theme');
+
+            // Apply saved theme or default to dark
+            if (savedTheme === 'light') {
+                html.setAttribute('data-theme', 'light');
+            }
+
+            function toggle() {
+                var current = html.getAttribute('data-theme');
+                var next = current === 'light' ? 'dark' : 'light';
+                if (next === 'dark') {
+                    html.removeAttribute('data-theme');
+                } else {
+                    html.setAttribute('data-theme', 'light');
+                }
+                localStorage.setItem('synclave-theme', next);
+            }
+
+            var btn = document.getElementById('theme-toggle');
+            var mobileBtn = document.getElementById('mobile-theme-toggle');
+            if (btn) btn.addEventListener('click', toggle);
+            if (mobileBtn) mobileBtn.addEventListener('click', toggle);
         })();
     </script>
 
