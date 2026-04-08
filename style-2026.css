@@ -416,13 +416,17 @@ body::before{
   background:radial-gradient(ellipse at 50% 100%,rgba(0,122,255,0.08),transparent 70%);
 }
 
-/* particles */
-.particle{
-  position:absolute;border-radius:50%;
-  background:rgba(255,255,255,0.25);
+/* background icons */
+.particle-icon {
+  position:absolute;
+  width:28px;
+  height:28px;
+  color:rgba(255,255,255,0.15);
   pointer-events:none;
 }
-[data-theme="light"] .particle{background:rgba(0,122,255,0.2)}
+[data-theme="light"] .particle-icon {
+  color:rgba(0,122,255,0.25);
+}
 @keyframes pfloat{
   0%,100%{transform:translateY(0) rotate(0deg);opacity:0.25}
   50%{transform:translateY(-22px) rotate(180deg);opacity:0.55}
